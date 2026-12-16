@@ -315,6 +315,38 @@ falls in `issue_month`**, so last cycle's overrides never leak into the next one
 empty the file each cycle. Because CI applies it too, the freeze can follow the normal CI-deploy
 path and reproduce the reviewed render exactly.
 
+### Custom issue window (when an issue covers more than 30 days)
+
+An issue normally covers the 30 days up to the latest research week. To widen it for one issue (e.g.
+the 2026-12 year-end wrap-up covers everything since Issue 07 went out: `2026-10-17` to
+`2026-12-16`), set `netlify/content/issue_window.json` (data, not code):
+
+```json
+{ "issue_month": "2026-12", "since": "2026-10-17", "until": "2026-12-16" }
+```
+
+`netlify/issue_window.js` reads it for every stage that windows: `build_evidence_packs.js` (which
+packs the issue covers, written to the same `evidence_packs_default_30d.json` — every `*_30d` file
+name and the `marketing_activity_30d` preset stay as they are), the default brief's week count, issue
+month, title (`(61d)`) and masthead cycle note (`61-day research cycle · Oct 17 – Dec 16`), the
+activity log, and `apply_evidence_pack_overrides.js`, which matches the window's `issue_month`. The
+freeze manifest records `window_range`. **The window only applies while the latest research week
+falls inside `[since, until]`**, so the next cycle's build reverts to 30 days on its own; replace or
+empty the file for the next widened issue.
+
+Issue numbers count publication order — one more than the frozen `issues/YYYY-MM/` before the month
+— so a skipped month (there was no 2026-11 issue) doesn't skip a number.
+
+The default brief's masthead and footer labels can be overridden per issue in
+`default-current.json`: `masthead.tag` ("Monthly"), `masthead.cycle_note` (defaults to the window),
+`masthead.series` ("Monthly Research Roundup"), and a top-level `title`.
+
+Before widening, check the fetch caps still reach the whole window: CI keeps the 17 most recent
+decks (`GOOGLE_FETCH_LIMIT`) and the 12 most recently referenced Helio comparisons
+(`HELIO_FETCH_LIMIT`, unset in `deploy-pages.yml`, so the script default). Compare the decks and
+`/compare/` links the window's Notion records reference against `deck_content.json` and
+`helio_evidence.json`; for 2026-12 both caps had room to spare.
+
 ### Site motion and the hero mesh
 
 Every branded page (dashboard, sitemap, issues/activity archive, analytics, and the newsletter)

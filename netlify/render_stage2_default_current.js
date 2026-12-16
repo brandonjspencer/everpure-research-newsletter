@@ -14,6 +14,7 @@ const {
   HERO_MESH_CSS,
   HERO_MESH_DIV,
 } = require("./dashboard_theme");
+const { loadIssueWindow, inWindow } = require("./issue_window");
 
 function ensureDir(p) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -44,6 +45,9 @@ function deepMerge(base, override) {
 // GENERIC editorial fallbacks (safety net). The per-issue editorial copy lives in
 // netlify/content/default-current.json and is layered on top via deepMerge.
 const BUILT_IN_DEFAULTS = {
+  // Masthead/footer labels. cycle_note defaults to the research window ("30-day research
+  // cycle", or e.g. "61-day research cycle · Oct 17 – Dec 16" under a per-issue window).
+  masthead: { tag: "Monthly", cycle_note: "", series: "Monthly Research Roundup" },
   note: "The next cycle should keep each active workstream tied to a concrete user behavior: what people understand, trust, find, choose, or feel ready to do next.",
   comparison_defaults: {
     statement_template:
@@ -110,6 +114,8 @@ function daysAgo(dateStr, days) {
 }
 
 function summarizeCounts(publishRoot) {
+  // weeks_in_window/window follow a per-issue window (netlify/content/issue_window.json) when
+  // one is active; week_count_30d keeps its name for compatibility.
   const weeks = readJson(path.join(publishRoot, "data", "weeks.json"), []);
   const conceptEvidence = readJson(
     path.join(publishRoot, "data", "concept-evidence-default-30d.json"),
@@ -120,10 +126,16 @@ function summarizeCounts(publishRoot) {
     .filter(Boolean)
     .sort();
   const latestWeekDate = weekDates.length ? weekDates[weekDates.length - 1] : null;
+  const issueWindow = loadIssueWindow(latestWeekDate);
   const cutoff = latestWeekDate ? daysAgo(latestWeekDate, 29) : null;
-  const weeks30d = cutoff ? weeks.filter((w) => w.week_date && w.week_date >= cutoff) : weeks;
+  const weeks30d = issueWindow
+    ? weeks.filter((w) => inWindow(w.week_date, issueWindow))
+    : cutoff
+      ? weeks.filter((w) => w.week_date && w.week_date >= cutoff)
+      : weeks;
   return {
     latest_week_date: latestWeekDate,
+    issue_window: issueWindow,
     week_count_30d: new Set(weeks30d.map((w) => w.week_date)).size,
     concept_evidence_count: Array.isArray(conceptEvidence)
       ? conceptEvidence.length
@@ -190,20 +202,50 @@ function formatIssueDate(dateStr) {
   }
 }
 
-function issueNumberForMonth(dateStr) {
+// Issues are numbered in order of publication: one more than the number of frozen issues
+// (issues/YYYY-MM/) before this month, so a skipped month (2026-11) doesn't skip a number.
+// Without the archive (e.g. a bare publish/ dir) it falls back to months since April 2026,
+// the first issue.
+function issueNumberForMonth(dateStr, issuesDir = path.join(__dirname, "..", "issues")) {
   if (!dateStr) return "01";
   const match = String(dateStr).match(/^(\d{4})-(\d{2})/);
   if (!match) return "01";
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  // April 2026 was the first frozen/public issue. Keep future monthly issues monotonic from there.
-  const issue = Math.max(1, (year - 2026) * 12 + (month - 4) + 1);
+  const month = `${match[1]}-${match[2]}`;
+  let frozen = [];
+  try {
+    frozen = fs.readdirSync(issuesDir).filter((d) => /^\d{4}-\d{2}$/.test(d));
+  } catch {
+    frozen = [];
+  }
+  const issue = frozen.length
+    ? frozen.filter((d) => d < month).length + 1
+    : Math.max(1, (Number(match[1]) - 2026) * 12 + (Number(match[2]) - 4) + 1);
   return String(issue).padStart(2, "0");
 }
 
-const issueDate = formatIssueDate(counts.latest_week_date || generatedAt.slice(0, 10));
-const issueNumber = issueNumberForMonth(counts.latest_week_date || generatedAt.slice(0, 10));
+// A per-issue window names its month; otherwise the issue is the latest week's month.
+const issueMonthDate = counts.issue_window
+  ? `${counts.issue_window.issue_month}-01`
+  : counts.latest_week_date || generatedAt.slice(0, 10);
+const issueDate = formatIssueDate(issueMonthDate);
+const issueNumber = issueNumberForMonth(issueMonthDate);
 const issueLabel = `Issue ${issueNumber}`;
+
+// Masthead/footer labels: content.masthead overrides, else the defaults with a cycle note that
+// names the research window.
+function mastheadLabels() {
+  const m = content.masthead || BUILT_IN_DEFAULTS.masthead;
+  const win = counts.issue_window;
+  const pick = (v, fallback) => (typeof v === "string" && v.trim() ? v.trim() : fallback);
+  return {
+    tag: pick(m.tag, "Monthly"),
+    cycle_note: pick(
+      m.cycle_note,
+      win ? `${win.days}-day research cycle · ${win.range_label}` : "30-day research cycle"
+    ),
+    series: pick(m.series, "Monthly Research Roundup"),
+  };
+}
 
 function asArray(payload) {
   if (Array.isArray(payload)) return payload;
@@ -1077,10 +1119,16 @@ function buildStage2Brief() {
 
   const note = content.note;
 
+  const win = counts.issue_window;
   return {
-    title: "Everpure monthly research roundup (30d)",
+    title:
+      (typeof content.title === "string" && content.title.trim()) ||
+      (win
+        ? `Everpure research roundup (${win.label})`
+        : "Everpure monthly research roundup (30d)"),
     generated_at: generatedAt,
-    window: "30d",
+    window: win ? win.label : "30d",
+    ...(win ? { window_range: { since: win.since, until: win.until } } : {}),
     audience: "exec",
     tone: "strategic",
     issue: { number: issueNumber, label: issueLabel, date: issueDate },
@@ -1584,9 +1632,9 @@ ${HERO_MESH_CSS}
   html.push('<div class="masthead-grid">');
   html.push('<div class="title-pane">');
   html.push(`<div class="ghost">${escapeHtml(data.issue?.number || issueNumber)}</div>`);
-  html.push('<div class="monthly-tag">Monthly</div>');
+  html.push(`<div class="monthly-tag">${escapeHtml(mastheadLabels().tag)}</div>`);
   html.push('<h1 class="h1">Research<br/>Roundup</h1>');
-  html.push('<div class="cycle-note">30-day research cycle</div>');
+  html.push(`<div class="cycle-note">${escapeHtml(mastheadLabels().cycle_note)}</div>`);
   html.push("</div>");
   html.push('<div class="stats-grid">');
   const stats = [
@@ -1664,7 +1712,7 @@ ${HERO_MESH_CSS}
   html.push('<footer class="footer"><div class="wrapper footer-inner">');
   html.push("<span>Everpure User Research Program</span>");
   html.push(
-    `<span>Monthly Research Roundup · ${escapeHtml(data.issue?.label || issueLabel)} · ${escapeHtml(data.issue?.date || issueDate)}</span>`
+    `<span>${escapeHtml(mastheadLabels().series)} · ${escapeHtml(data.issue?.label || issueLabel)} · ${escapeHtml(data.issue?.date || issueDate)}</span>`
   );
   html.push("</div></footer>");
   html.push("</body></html>");

@@ -1096,7 +1096,7 @@ ${sidebar("dashboard", "")}
 ${panel(
   "cycles",
   "Research program by cycle",
-  "Concepts evaluated each 30-day cycle, by evidence-backed confidence. Findings and average evidence strength noted beneath each column.",
+  "Concepts evaluated each issue cycle, by evidence-backed confidence. Findings and average evidence strength noted beneath each column.",
   confidenceChart(cycles)
 )}
 

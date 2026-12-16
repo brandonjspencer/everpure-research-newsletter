@@ -86,7 +86,11 @@ stop at each approval gate until the user explicitly approves.**
    Keep EVIDENCE concrete (~250 chars, ceiling ~295), confidence labels evidence-backed, and
    respondent quotes verbatim-real (drop any that aren't a participant's own words). Author the
    top-level `executive_summary`, and never prefix a `recommended_action` with "Topic: ".
-4. If the build's 30-day packs miss or mis-title this cycle's tests, curate them from the primary
+4. **Wider window?** If this issue covers more than the usual 30 days (e.g. a skipped month or a
+   year-end wrap-up), set `netlify/content/issue_window.json` (`issue_month`, `since`, `until`) and
+   merge it **before** the CI build that feeds the draft and the freeze — see OPERATIONS.md "Custom
+   issue window". Check the deck and Helio fetch caps still reach the whole window.
+5. If the build's 30-day packs miss or mis-title this cycle's tests, curate them from the primary
    sources into `netlify/content/evidence_pack_overrides.json` with this cycle's `issue_month`
    (replace or empty last cycle's) — never hand-patch `publish/`. See OPERATIONS.md "Curated
    evidence-pack overrides".
