@@ -1589,7 +1589,7 @@ ${HERO_MESH_CSS}
 .section-label { display:flex; align-items:baseline; }
 .year-review .section-title { color: var(--sidebar-fg); }
 .yir-intro { margin:20px 0 0; max-width:760px; font-size:var(--text-h4); line-height:1.75; color: rgba(255,245,227,0.82); }
-.yir-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0; margin-top:40px; border-top:1px solid rgba(255,245,227,0.14); border-left:1px solid rgba(255,245,227,0.14); }
+.yir-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:0; margin-top:40px; border-top:1px solid rgba(255,245,227,0.14); border-left:1px solid rgba(255,245,227,0.14); }
 .yir-stat { display:flex; flex-direction:column; gap:8px; padding:24px 22px; border-right:1px solid rgba(255,245,227,0.14); border-bottom:1px solid rgba(255,245,227,0.14); }
 .yir-stat .stat-value { font-size:36px; }
 .yir-stat-label { font-size:var(--text-label); color: rgba(255,245,227,0.6); line-height:1.45; }
