@@ -1,19 +1,68 @@
 {
   "note": "Curated UX-metric signals for the dashboard — the quantitative analogue of voice_of_user.json. Each entry pairs a Helio comparison with the meaningful directional read of its scores. The dashboard renders the signal beneath that comparison's chart, alongside a variant 'Frontrunner' line it ALWAYS computes deterministically from the scores. So this file is for the editorial read, not the math. Re-curate each cycle (see the /new-issue skill, 'Dashboard signals'). Match a comparison by its compare_id (exact) or a case-insensitive substring of its displayed title. Cite real scores; never invent certainty. When Helio names variants after raw asset ids, an entry matched by compare_id may also set `title` and `variant_labels` (keyed by the variant's report id) — verify each label against the variant's thumbnail before adding it. Sources: Helio UX-metric compare pages, July and October 2026 cycles.",
-  "source": "Helio UX-metric compare pages · July & October 2026",
+  "source": "Helio UX-metric compare pages · July, October, November & December 2026",
   "signals": [
     {
       "match": "cmv5oxgs4000004jvbjvm2hys",
-      "title": "Platform Menu: Data Management vs Our Platform",
+      "title": "Platform Menu, rounds 2–4",
       "variant_labels": {
-        "01M4RFWSTPXMAWKNH0NS8S2HYZ": "A · Data Management",
-        "01M4RFWV7PA773DTSZ9HTPCJRY": "B · Our Platform, AI Data Ready first",
-        "01M4RFWVY579SHVNJFJB1SGC4S": "C · Our Platform, EDC first",
-        "01M4RFWX2WEYDH4YCJMAGZFJXC": "D · Platform, merged with Products"
+        "01M4RFWSTPXMAWKNH0NS8S2HYZ": "R2 A · Data Management",
+        "01M4RFWV7PA773DTSZ9HTPCJRY": "R2 B · Our Platform, AI Data Ready first",
+        "01M4RFWVY579SHVNJFJB1SGC4S": "R2 C · Our Platform, EDC first",
+        "01M4RFWX2WEYDH4YCJMAGZFJXC": "R2 D · Platform, merged with Products",
+        "01M5GMTM3NJE3SH7072ZC646SX": "R3 · Platform & Products + AI Data Readiness",
+        "01M5XR9EN163PHTCQ9NWT9PP7D": "R4 A · Unify Your Data, grey titles",
+        "01M5XR9FGGERXJWB17P920VES5": "R4 B · Unify Your Data, orange titles"
       },
-      "signal": "“Data Management” leads Overall UX (70 vs 58 and 55 for the two “Our Platform” versions) on sentiment alone (91 vs 61 and 46) — task success is a near-tie (44 vs 40 and 46), so the name changes how people feel about the menu, not whether they can use it.",
+      "signal": "Structure beat naming: with Products folded into “Platform & Products” (round 3), task success reached 70, and in round 4 larger orange link titles lifted it to 65 from 39 with grey (Overall 66 vs 54). The name still moves feeling more than finding.",
+      "read": "win",
+      "recommendation": "Ship Platform & Products with orange link titles; treat the final name as a positioning call."
+    },
+    {
+      "match": "cmw3t1x8s000008l3jyxxuoel",
+      "title": "Products Menu, round 5: where the fleet links sit",
+      "signal": "Keeping fleet tools under Infrastructure (V1) beat a separate Data & Fleet Management column: Universal Data Intelligence success 40 vs 16, sentiment 32 vs 12. Monitoring stayed hard to find either way (21 vs 16).",
+      "read": "win",
+      "recommendation": "Implement Version 1; rewrite the Monitoring link."
+    },
+    {
+      "match": "cmwnqu312000008l7o0otomfl",
+      "title": "Products Menu, round 6: names vs descriptions",
+      "signal": "Descriptions help people find products they don't know (Certified Remanufactured Storage success 45 vs 24 for names only; Data Intelligence 31 vs 22), but every version scored very negative on sentiment (−2 to 6) as the menu grew to nine links.",
       "read": "mixed",
-      "recommendation": "Pick the name on positioning, not usability; if it stays “Our Platform”, lead with EDC — and rewrite item descriptions in plain terms either way."
+      "recommendation": "Ship the descriptions; test the white panel and shorten the long column."
+    },
+    {
+      "match": "cmwduenzf000008l8nszrfly6",
+      "title": "IMM Team Newsletter: original vs Fleet Notes, rounds 2–3",
+      "variant_labels": {
+        "01M1F8YFGAV142GFQETTY58VA3": "Original email",
+        "01M70YP011S57Z05EZ27A3J6YH": "R2 · Fleet Notes, desktop",
+        "01M710BFWBHRH7XMCE2MGFYKHY": "R2 · Fleet Notes, phone",
+        "01M8W11SB2A9MKHCRF1J0DBGYD": "R3 · Proposed design",
+        "01M8W11XDHZTFCDQCQXNV2G33Z": "R3 · Email team's build"
+      },
+      "signal": "Fleet Notes fixed what the email is but first felt heavier: sentiment fell to 28 (desktop) and 22 (phone) from 49, then recovered to 52 for round 3's proposed design, the series' best Overall (65 vs 62 for the original).",
+      "read": "mixed",
+      "recommendation": "Keep the name and contents list; shorten each send and soften the sales feel."
+    },
+    {
+      "match": "cmwducq13000008jvrm2p5n83",
+      "title": "NetApp Comparison: baseline vs round 2",
+      "signal": "One main button turned a scattered page into a clear next step: Intent rose from 18 to 68 and Engagement from 53 to 69, while comprehension held (73 vs 70). Credibility can't be read until the comparison tables are legible.",
+      "read": "win",
+      "recommendation": "Implement the single button; re-test with a sharp image of the tables."
+    },
+    {
+      "match": "cmw3s87h2000007k18q0lh33h",
+      "title": "YouTube Channel: August structure vs new show rows",
+      "variant_labels": {
+        "01KZADG509TQ2WWHGN4KTKGSH7": "August structure (general panel)",
+        "01M6KF2C617B4AJGBZ17R00X9P": "New show rows (expert IT panel)"
+      },
+      "signal": "Comprehension fell from 74 to 61 and Intent from 32 to 28 after the restructure, but the audience changed too (a general panel in August, expert IT now), so this is directional, not a verdict on the new rows.",
+      "read": "regression",
+      "recommendation": "Re-run the August structure with the same expert audience before deciding."
     },
     {
       "match": "cmuxdtdp0000004lbhgb67ivl",

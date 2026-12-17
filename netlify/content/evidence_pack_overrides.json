@@ -1,254 +1,279 @@
 {
-  "note": "Curated evidence-pack overrides for one issue month (data, not code). Applied by netlify/apply_evidence_pack_overrides.js right before the default newsletter render, ONLY while the 30-day window's latest week falls in `issue_month`, so they never leak into the next cycle. Use when the CI build's own packs for the window are mis-titled or missing a test. Every pack must be built from the primary sources (ZURB deck readouts, Helio, Notion) — no invented claims. Replace or empty this file each cycle (see the /new-issue skill, Phase 2).",
-  "issue_month": "2026-10",
+  "note": "Curated evidence packs for this issue (see docs/OPERATIONS.md “Curated evidence-pack overrides”). Applied only while the window's issue_month matches.",
+  "issue_month": "2026-12",
   "replace_window_packs": true,
-  "provenance": "Hand-curated 2026-10-15 from the October and September 2026 ZURB decks and Helio, replacing CI packs that were mis-titled (Helio asset-id variant names); not rule-generated.",
+  "provenance": "Hand-curated 2026-12-16 from the October, November and December 2026 ZURB Executive Briefs, Helio, and the Notion weekly records for 2026-10-22 to 2026-12-10, replacing CI packs that found only four topics (one a “📊 Data Comparison” heading line); not rule-generated. Where Notion and the decks differ, the deck readout's final figures are used.",
   "packs": [
     {
       "concept_key": "platform menu",
       "concept_id": "203",
       "concept_title": "Platform Menu",
       "concept_display": "203 - Platform Menu",
-      "weeks_seen": ["2026-09-24", "2026-10-15"],
-      "first_seen_week": "2026-09-24",
-      "last_seen_week": "2026-10-15",
+      "weeks_seen": ["2026-10-22", "2026-10-29"],
+      "first_seen_week": "2026-10-22",
+      "last_seen_week": "2026-10-29",
       "occurrence_count": 2,
       "groups_seen": ["helio_evidence"],
-      "deck_refs": [
-        "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg",
-        "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
-      ],
-      "raw_finding_excerpts": [
-        "People rate “Data Management” highest overall because they like it more, not because they can use it better."
-      ],
+      "deck_refs": ["1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"],
+      "raw_finding_excerpts": ["Ship Platform & Products, retest the menu name."],
       "source_refs": [
         {
-          "week_date": "2026-10-15",
-          "record_id": "everpure_2026_10_15",
+          "week_date": "2026-10-22",
+          "record_id": "everpure_2026_10_22",
           "group": "helio_evidence",
-          "text": "Four versions of the same menu: A Data Management; B Our Platform, AI Data Ready first; C Our Platform, EDC first; D Platform, merged with Products. Data Management leads Overall UX at 70% against 58% and 55% for the two Our Platform versions; the gap comes almost entirely from sentiment (91% against 61% and 46%), since expectations (73% to 74%) and success (40% to 46%) are nearly identical. 44% found storage as a service under Data Management and 46% under Our Platform. Almost nobody called Everpure a platform: 10% to 12% in every version. 52% said data management under Data Management, against 22% to 40% under the other names, but only 38% said storage under Data Management, against 56% to 76% under the others. 12% picked a negative word for Data Management against 20% for each Our Platform version, which the researchers call directional. The merged Platform menu was easiest to use (58% found storage) but drew the most negative reactions (28%) and the lowest expectation match (60%). Conclusion: ship either name, chosen on positioning.",
-          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+          "text": "Round 3 tested one menu: “Platform & Products” leads the navigation and the data-management menu opens from “AI Data Readiness” at the end of the nav. 70% found storage as a service, against 38% to 46% in the round 2 menus with their own Products tab, and only 11% left the menu. 51% chose “Data Management” as the name, 36% “AI Data Readiness” and 13% “Our Platform”; 25% picked a negative word, twice the rate for “Data Management” (12%)."
         },
         {
-          "week_date": "2026-09-24",
-          "record_id": null,
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
           "group": "helio_evidence",
-          "text": "Earlier round of the navigation-menu naming test: only 26% found the storage-benefits item under Our Platform, against 50% under a trimmed four-item Data Management menu. That round also varied the list length and which item was highlighted, and the research team advised not to use its name-preference numbers as evidence, because people mostly picked the name they had just seen.",
-          "deck_file_id": "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
+          "text": "Round 4 renamed the menu “Unify Your Data” in two versions: grey link titles (A) and larger orange link titles (B). 63% found storage as a service with orange titles against 39% with grey. 70% mentioned AI under “AI Data Readiness” and 41% to 43% expected data in one place under “Unify Your Data”. With grey titles 27% picked Confusing while the card still said “Get data AI-ready”. Name preference: 48% Data Management, 31% Unify Your Data, 21% AI Data Readiness."
         }
       ],
-      "supporting_numbers": [],
-      "comparison_cues": ["variant", "comparison"],
-      "behavioral_signals": ["sentiment", "expectations", "success"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
+      "supporting_numbers": ["70", "38", "46", "63", "39", "51", "48", "21"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Round 4 renamed the menu “Unify Your Data” in two versions: grey link titles (A) and larger orange link titles (B). 63% found storage as a service with orange titles against 39% with grey. 70% mentioned AI under “AI Data Readiness” and 41% to 43% expected data in one place under “Unify Your Data”. With grey titles 27% picked Confusing while the card still said “Get data AI-ready”. Name preference: 48% Data Management, 31% Unify Your Data, 21% AI Data Readiness.",
+      "rule_based_status": "ready to decide",
+      "rule_based_next_step": "Ship Platform & Products with orange link titles; settle the name as a positioning call.",
       "rule_based_confidence": "moderate",
       "source": "helio_evidence",
       "helio_compare_ids": ["cmv5oxgs4000004jvbjvm2hys"]
     },
     {
-      "concept_key": "remanufactured storage program",
-      "concept_id": "208",
-      "concept_title": "Remanufactured Storage Program",
-      "concept_display": "208 - Remanufactured Storage Program",
-      "weeks_seen": ["2026-10-15"],
-      "first_seen_week": "2026-10-15",
-      "last_seen_week": "2026-10-15",
-      "occurrence_count": 1,
-      "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"],
-      "raw_finding_excerpts": [
-        "Buyers call rebuilt gear “refurbished,” not “remanufactured,” and they trust it when the maker stands behind it."
-      ],
-      "source_refs": [
-        {
-          "week_date": "2026-10-15",
-          "record_id": "everpure_2026_10_15",
-          "group": "helio_evidence",
-          "text": "Tested the Cisco, HPE and IBM programs and where people expect Everpure's version on everpuredata.com. Unprompted, 36% called it refurbished and 4% remanufactured; 36% picked Certified Refurbished as the most trustworthy label against 9% for Certified Remanufactured. 58% clicked Products first but only 4% picked the FlashArray row. HPE's Certified Quality drew 39% of trust clicks and Cisco's same warranty and support 22%; IBM's vague trust card drew none. About 3 in 4 want price, performance and warranty compared with new before asking for a quote. 49% would think more of the new models if both were listed together; 2% less. 71% to 79% chose browsing products or reading how it works as their next step; 5% to 18% chose contacting sales. Conclusion: Implement.",
-          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
-        }
-      ],
-      "supporting_numbers": [],
-      "comparison_cues": ["comparison"],
-      "behavioral_signals": ["comprehension", "intent", "trust"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
-      "rule_based_confidence": "moderate",
-      "source": "helio_evidence",
-      "helio_compare_ids": ["cmv9puqjn000004kxvhyihylg"]
-    },
-    {
-      "concept_key": "contact form",
-      "concept_id": "200",
-      "concept_title": "Contact Form",
-      "concept_display": "200 - Contact Form",
-      "weeks_seen": ["2026-09-24"],
-      "first_seen_week": "2026-09-24",
-      "last_seen_week": "2026-09-24",
-      "occurrence_count": 1,
-      "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"],
-      "raw_finding_excerpts": [
-        "V3's chat card was quietly serving the researchers; removing it sent them wandering."
-      ],
-      "source_refs": [
-        {
-          "week_date": "2026-09-24",
-          "record_id": null,
-          "group": "helio_evidence",
-          "text": "Round 4 (V4) leads with the form and moves chat into a floating AI assistant in the corner, where V3 led with a chat card above the form. The chat card took 30% of first clicks on V3; with it gone, nearly half of V4 first clicks went to the nav (48.5%, against 35.6% on V3) and Watch a Demo took 16%. 40% chose the form as how they would reach out, up from 26% on V3, but clicks show that as a plan for later rather than a first action. The floating assistant drew 2 of 101 first clicks, while 26% still said chat is how they would reach out. Decision: keep the V4 structure, bring back an on-page learn-without-committing path, and decide the assistant's role.",
-          "deck_file_id": "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
-        }
-      ],
-      "supporting_numbers": [],
-      "comparison_cues": ["variant", "v3", "v4"],
-      "behavioral_signals": ["engagement", "intent"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
-      "rule_based_confidence": "moderate",
-      "source": "helio_evidence",
-      "helio_compare_ids": ["cmswjv3mx000004l96v6f39q6"]
-    },
-    {
-      "concept_key": "newsroom",
-      "concept_id": "207",
-      "concept_title": "Newsroom",
-      "concept_display": "207 - Newsroom",
-      "weeks_seen": ["2026-10-07"],
-      "first_seen_week": "2026-10-07",
-      "last_seen_week": "2026-10-07",
+      "concept_key": "products menu",
+      "concept_id": "203",
+      "concept_title": "Products Menu",
+      "concept_display": "203 - Products Menu",
+      "weeks_seen": ["2026-11-05", "2026-11-19"],
+      "first_seen_week": "2026-11-05",
+      "last_seen_week": "2026-11-19",
       "occurrence_count": 2,
       "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"],
+      "deck_refs": ["1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"],
       "raw_finding_excerpts": [
-        "Everpure's newsroom lands in the same range as the other newsrooms, but people understand it less and have no clear place to start."
+        "Implement Version 1 of the Products menu and product marketing's descriptions."
       ],
       "source_refs": [
         {
-          "week_date": "2026-10-07",
-          "record_id": "everpure_2026_10_07",
+          "week_date": "2026-11-05",
+          "record_id": "everpure_2026_11_05",
           "group": "helio_evidence",
-          "text": "Benchmarked Everpure's newsroom against Apple, Spotify, Microsoft and VAST Data with IT and business leaders (n = 252). Comprehension is the lowest of the five at 68% (Apple and Spotify 79%), yet Intent is the highest at 63%. First clicks split across featured news (20%), the Discover what's new banner (18%) and the video (17%); 40% of first clicks went to navigation, mostly the main site menu, which leaves the newsroom. 47% said the page is for IT and business leaders, the highest of the five, and 2% said journalists. 13% did not understand the page, against 2% for Apple. Only 52% said finding a topic would be easy, against 82% on Spotify. Decision: refine the design with one lead story, a line saying who Everpure is, and a visible topic row and search, then test against this baseline.",
-          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+          "text": "Round 5 split the Products menu: Version 1 keeps Automation and Monitoring under Infrastructure; Version 2 moves them into a Data & Fleet Management column (52 and 50 people). Universal Data Intelligence was found by 40% in Version 1 and 16% in Version 2 (43% vs. 14% among engaged people); Monitoring by 21% and 16%. 38% vs. 54% picked a negative word."
         },
         {
-          "week_date": "2026-10-08",
-          "record_id": null,
-          "group": "external_research_evidence",
-          "text": "Live newsroom analytics (Feb 23 – Sep 30, web analytics team deck): Featured Content drives 48.9% of all newsroom page clicks; View All Press Releases is the most-clicked item (315) and the press-release page the top next stop (830 views). ZURB email (Bryan Zmijewski, 2026-10-08): “Finding news by topic is the biggest gap.” Team testing review (2026-10-08): keep archival search, which PR reports journalists use to compare new stories with older ones; explore more visual interest for top stories; find a balance between focused information and a deep taxonomy of categories. Newsroom work resumes after the site migration settles (around November).",
-          "deck_file_id": null
-        }
-      ],
-      "supporting_numbers": [],
-      "comparison_cues": ["baseline", "comparison"],
-      "behavioral_signals": ["comprehension", "intent", "engagement"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
-      "rule_based_confidence": "moderate",
-      "source": "helio_evidence",
-      "helio_compare_ids": ["cmuxdtdp0000004lbhgb67ivl"]
-    },
-    {
-      "concept_key": "ai data readiness page",
-      "concept_id": "206",
-      "concept_title": "AI Data Readiness Page",
-      "concept_display": "206 - AI Data Readiness Page",
-      "weeks_seen": ["2026-09-24"],
-      "first_seen_week": "2026-09-24",
-      "last_seen_week": "2026-09-24",
-      "occurrence_count": 1,
-      "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"],
-      "raw_finding_excerpts": ["People understand the general page best."],
-      "source_refs": [
-        {
-          "week_date": "2026-09-24",
-          "record_id": null,
+          "week_date": "2026-11-19",
+          "record_id": "everpure_2026_11_19",
           "group": "helio_evidence",
-          "text": "Three versions of the top of the AI Data Readiness page, with everything below nearly identical: A General (Build the data foundation AI depends on), B Sovereignty, C Supply Chain. 69% picked the right challenge on the general page, against 53% for sovereignty and 33% for supply chain. Simple fell from 43% to 25% and 32% while Complicated rose from 12% to 28% and 23%. On the supply chain version, Efficiency is architecture was misread: 19% said they did not understand what the platform does, against 8% and 10%. Likelihood to request more information was about 65%, 64% and 65% across the three. Watch Video took 55% of first clicks on the general page; chat and booking a meeting were 7% to 12% of next-step picks. Decision: keep the general headline as the default, rewrite the supply chain headline in plain words and test it against the general one.",
-          "deck_file_id": "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
+          "text": "Round 6 compared product names only, product marketing's descriptions, and names on a white panel (about 50 each). 46% preferred descriptions, 36% the white panel, 18% names only. Certified Remanufactured Storage was found by 24% (names), 45% (descriptions) and 44% (white panel); Data Intelligence by 22%, 31% and 26%; fleet monitoring by 16%, 14% and 22%. 53% to 64% picked a negative word, up from 38%. The menu read “Data Steam”, a typo to fix."
         }
       ],
-      "supporting_numbers": [],
-      "comparison_cues": ["variant", "comparison"],
-      "behavioral_signals": ["comprehension", "sentiment", "intent"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
+      "supporting_numbers": ["40", "16", "46", "18", "45", "24", "44", "53", "64"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Round 6 compared product names only, product marketing's descriptions, and names on a white panel (about 50 each). 46% preferred descriptions, 36% the white panel, 18% names only. Certified Remanufactured Storage was found by 24% (names), 45% (descriptions) and 44% (white panel); Data Intelligence by 22%, 31% and 26%; fleet monitoring by 16%, 14% and 22%. 53% to 64% picked a negative word, up from 38%. The menu read “Data Steam”, a typo to fix.",
+      "rule_based_status": "ready to decide",
+      "rule_based_next_step": "Ship Version 1 with descriptions; rename and move the Monitoring link.",
       "rule_based_confidence": "moderate",
       "source": "helio_evidence",
-      "helio_compare_ids": ["cmu4rv1sh000004k1g0u5hxri"]
+      "helio_compare_ids": ["cmw3t1x8s000008l3jyxxuoel", "cmwnqu312000008l7o0otomfl"]
     },
     {
-      "concept_key": "video and homepage",
-      "concept_id": "201",
-      "concept_title": "Video and Homepage",
-      "concept_display": "201 - Video and Homepage",
-      "weeks_seen": ["2026-09-24"],
-      "first_seen_week": "2026-09-24",
-      "last_seen_week": "2026-09-24",
-      "occurrence_count": 1,
+      "concept_key": "imm team newsletter",
+      "concept_id": "202",
+      "concept_title": "IMM Team Newsletter",
+      "concept_display": "202 - IMM Team Newsletter",
+      "weeks_seen": ["2026-11-12", "2026-12-03"],
+      "first_seen_week": "2026-11-12",
+      "last_seen_week": "2026-12-03",
+      "occurrence_count": 2,
       "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"],
+      "deck_refs": [
+        "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8",
+        "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+      ],
       "raw_finding_excerpts": [
-        "The trimmed page gets people to act, while the long page keeps them reading."
+        "The Fleet Notes name and contents list fixed the identity problem, so keep them."
       ],
       "source_refs": [
         {
-          "week_date": "2026-09-24",
-          "record_id": null,
+          "week_date": "2026-11-12",
+          "record_id": "everpure_2026_11_12",
           "group": "helio_evidence",
-          "text": "People saw a 30-second video ad, then one of three Everpure home page variants. The ad earns the click: 85% understood it and 93% had a positive impression, though only 4% echoed the ad's actual claim. 83% to 90% said the page they landed on matched what the ad promised. On the trimmed page, 89% chose a real next step, against 74% on the full page, where 20% said they would just keep reading. Decision: use V2 as the campaign landing page, do not pursue V3, and refine the hero with a plain label on the orange button and a line saying what Everpure is and who it is for.",
-          "deck_file_id": "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
+          "text": "Round 2 compared the current monthly email with “Fleet Notes”, a redesign with a numbered contents list and four sections, on desktop and phone (100 each). 55% on desktop and 51% on phones read it as a regular newsletter, up from 25%; the Q&A-invite misread fell from 34% to 5% and 7%; 22% and 28% read it as a sales pitch, up from 15%. 41% and 38% picked a negative word, up from 25%. Figures per the December brief, slides 15–18 (they supersede the earlier Notion read of 54/51%); the panel isn't confirmed to overlap with Everpure customers."
+        },
+        {
+          "week_date": "2026-12-03",
+          "record_id": "everpure_2026_12_03",
+          "group": "helio_evidence",
+          "text": "Round 3 early read (about 60 and 52 people) compared the proposed design with the email team's build in creative-team colors. 52% vs. 38% read it as a newsletter; 63% vs. 77% clicked Watch the Demo first; 32% vs. 29% read it as a sales pitch. The deck says the gaps may be chance and color wasn't the only change. (December brief, slides 24–29.)"
         }
       ],
-      "supporting_numbers": [],
-      "comparison_cues": ["variant", "v2", "v3"],
-      "behavioral_signals": ["comprehension", "intent"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "validated_finding",
-      "rule_based_next_step": "iterate",
-      "rule_based_confidence": "high",
+      "supporting_numbers": ["55", "51", "25", "34", "5", "7", "22", "28", "15", "41"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Round 3 early read (about 60 and 52 people) compared the proposed design with the email team's build in creative-team colors. 52% vs. 38% read it as a newsletter; 63% vs. 77% clicked Watch the Demo first; 32% vs. 29% read it as a sales pitch. The deck says the gaps may be chance and color wasn't the only change.",
+      "rule_based_status": "refine",
+      "rule_based_next_step": "Keep the name and contents list; shorten each send and soften the pitch.",
+      "rule_based_confidence": "moderate",
       "source": "helio_evidence",
-      "helio_compare_ids": ["cmtj8sxuh000004jxeo3bwlnj"]
+      "helio_compare_ids": ["cmwduenzf000008l8nszrfly6"]
+    },
+    {
+      "concept_key": "test drive",
+      "concept_id": "209",
+      "concept_title": "Test Drive",
+      "concept_display": "209 - Test Drive",
+      "weeks_seen": ["2026-10-29"],
+      "first_seen_week": "2026-10-29",
+      "last_seen_week": "2026-10-29",
+      "occurrence_count": 1,
+      "groups_seen": ["helio_evidence"],
+      "deck_refs": ["1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"],
+      "raw_finding_excerpts": ["Move the form into the hero with a checklist of what you'll do."],
+      "source_refs": [
+        {
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
+          "group": "helio_evidence",
+          "text": "Three FlashArray button labels (Try It Now, Try It Free, See It in Action) and three Test Drive landing pages, about 50 technical buyers each; landing-page results interim at 109 of 150. “See It in Action” drew 40% of first clicks vs. 28% for “Try It Now”, but 52% expected a recorded video; 53% expected a trial to install from “Try It Free” vs. 24%. The checklist page: 81% understood the offer and 74% would likely sign up, vs. 56% and 54% on the live page. 41% to 52% chose to watch a demo first on every page. Figures per the October brief, slides 68–76 (the Notion record gives an earlier read: 55%/53%, 106 of 150)."
+        }
+      ],
+      "supporting_numbers": ["40", "28", "52", "53", "24", "81", "74", "56", "54"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Three FlashArray button labels (Try It Now, Try It Free, See It in Action) and three Test Drive landing pages, about 50 technical buyers each; landing-page results interim at 109 of 150. “See It in Action” drew 40% of first clicks vs. 28% for “Try It Now”, but 52% expected a recorded video; 53% expected a trial to install from “Try It Free” vs. 24%. The checklist page: 81% understood the offer and 74% would likely sign up, vs. 56% and 54% on the live page. 41% to 52% chose to watch a demo first on every page.",
+      "rule_based_status": "ready to decide",
+      "rule_based_next_step": "Form in the hero with a checklist; drop Try It Free and the hero video.",
+      "rule_based_confidence": "moderate",
+      "source": "helio_evidence",
+      "helio_compare_ids": ["cmvtq4i49000008l5cvltrffr"]
+    },
+    {
+      "concept_key": "customer quotes",
+      "concept_id": "210",
+      "concept_title": "Customer Quotes",
+      "concept_display": "210 - Customer Quotes",
+      "weeks_seen": ["2026-10-29"],
+      "first_seen_week": "2026-10-29",
+      "last_seen_week": "2026-10-29",
+      "occurrence_count": 1,
+      "groups_seen": ["deck_readout"],
+      "deck_refs": ["1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"],
+      "raw_finding_excerpts": ["Move to Photo Card, keep the quote first, retire Bold Quote."],
+      "source_refs": [
+        {
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
+          "group": "deck_readout",
+          "text": "Four designs of the same customer quote (Baseline, Hexagon, Bold Quote, Photo Card), about 50 people each, then a favorite from all four. 70% to 78% clicked the quote text as what built trust; only 2% to 8% clicked the photo, even in designs built around a big photo. Favorites: Hexagon 39%, Photo Card 33%, but the plain baseline raised interest most (60% vs. 40% for Hexagon). Photo Card was the most believable (62%) and best understood (88%); Bold Quote was picked least (14%)."
+        }
+      ],
+      "supporting_numbers": ["70", "78", "2", "8", "62", "88", "14", "60"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Four designs of the same customer quote (Baseline, Hexagon, Bold Quote, Photo Card), about 50 people each, then a favorite from all four. 70% to 78% clicked the quote text as what built trust; only 2% to 8% clicked the photo, even in designs built around a big photo. Favorites: Hexagon 39%, Photo Card 33%, but the plain baseline raised interest most (60% vs. 40% for Hexagon). Photo Card was the most believable (62%) and best understood (88%); Bold Quote was picked least (14%).",
+      "rule_based_status": "ready to decide",
+      "rule_based_next_step": "Photo Card with full attribution and real photos; test results-based wording.",
+      "rule_based_confidence": "moderate",
+      "source": "deck_readout",
+      "helio_compare_ids": []
+    },
+    {
+      "concept_key": "platform updates page",
+      "concept_id": "212",
+      "concept_title": "Platform Updates Page",
+      "concept_display": "212 - Platform Updates Page",
+      "weeks_seen": ["2026-12-03"],
+      "first_seen_week": "2026-12-03",
+      "last_seen_week": "2026-12-03",
+      "occurrence_count": 1,
+      "groups_seen": ["deck_readout"],
+      "deck_refs": ["1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8"],
+      "raw_finding_excerpts": [
+        "Implement the release-log format, filters, version picker and email signup."
+      ],
+      "source_refs": [
+        {
+          "week_date": "2026-12-03",
+          "record_id": "everpure_2026_12_03",
+          "group": "deck_readout",
+          "text": "One design of the Pure//Launch Platform Updates page, shown as a still image to 100 IT and business buyers (56 technical, 44 business): a dated list of product changes, newest first, with product, type and version filters and an email signup. 73% called it a log of product updates and release notes; 92% placed the updates in time; 75% agreed it helps judge how fast Everpure is improving. 34% clicked the FlashBlade product filter first, 4% the search box. 32% picked a negative word (39% of technical, 23% of business buyers). 37% prefer an email newsletter to keep up, 5% RSS."
+        }
+      ],
+      "supporting_numbers": ["73", "92", "75", "34", "4", "32", "37", "5"],
+      "comparison_cues": [],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "One design of the Pure//Launch Platform Updates page, shown as a still image to 100 IT and business buyers (56 technical, 44 business): a dated list of product changes, newest first, with product, type and version filters and an email signup. 73% called it a log of product updates and release notes; 92% placed the updates in time; 75% agreed it helps judge how fast Everpure is improving. 34% clicked the FlashBlade product filter first, 4% the search box. 32% picked a negative word (39% of technical, 23% of business buyers). 37% prefer an email newsletter to keep up, 5% RSS.",
+      "rule_based_status": "refine",
+      "rule_based_next_step": "Build the release log; add a top summary and an impact line per entry.",
+      "rule_based_confidence": "moderate",
+      "source": "deck_readout",
+      "helio_compare_ids": []
     },
     {
       "concept_key": "netapp comparison page",
       "concept_id": "205",
       "concept_title": "NetApp Comparison Page",
       "concept_display": "205 - NetApp Comparison Page",
-      "weeks_seen": ["2026-09-17", "2026-09-24"],
-      "first_seen_week": "2026-09-17",
-      "last_seen_week": "2026-09-24",
+      "weeks_seen": ["2026-11-12"],
+      "first_seen_week": "2026-11-12",
+      "last_seen_week": "2026-11-12",
       "occurrence_count": 1,
       "groups_seen": ["helio_evidence"],
-      "deck_refs": ["1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"],
+      "deck_refs": ["1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"],
       "raw_finding_excerpts": [
-        "People found the switch-from-NetApp page clear and credible, but almost nobody agreed on what to do next."
+        "Implement the single main button; test iteration with a sharp image of the page."
       ],
       "source_refs": [
         {
-          "week_date": "2026-09-24",
-          "record_id": null,
+          "week_date": "2026-11-12",
+          "record_id": "everpure_2026_11_12",
           "group": "helio_evidence",
-          "text": "Single-page test of the switch-from-NetApp landing page. People found it clear and credible, but only the hero button drew real consensus (30% of first clicks) across six possible next steps. People could not see NetApp's side of the comparison table without scrolling or zooming, and one in five picked Generic. Decision: fix the comparison table's visibility and reduce to one clear next step before the page gets more traffic, then re-test.",
-          "deck_file_id": "1s2I6RlFZPT50pGSDKvSt2GhBmADcG5LSXW8A9BALZVA"
+          "text": "Round 2 of the Everpure vs. NetApp page compared against the baseline (first test): NetApp's side shown in two tables and one main button, “See the Full Comparison” (100 enterprise buyers). 52% chose it as their next step, while the first test's top choice drew 29%. Intent (test score) rose from 18 to 68. The comparison image was too blurry for some: 7% said they could not read or zoom it, 12% did not understand the page (5% before), and Generic moved from 19% to 18%."
         }
       ],
-      "supporting_numbers": [],
-      "comparison_cues": ["comparison"],
-      "behavioral_signals": ["comprehension", "engagement"],
-      "evidence_snapshot_rule_based": [],
-      "rule_based_status": "directional_signal",
-      "rule_based_next_step": "iterate",
+      "supporting_numbers": ["52", "29", "18", "68", "7", "12", "19"],
+      "comparison_cues": ["comparison", "baseline"],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Round 2 of the Everpure vs. NetApp page compared against the baseline (first test): NetApp's side shown in two tables and one main button, “See the Full Comparison” (100 enterprise buyers). 52% chose it as their next step, while the first test's top choice drew 29%. Intent (test score) rose from 18 to 68. The comparison image was too blurry for some: 7% said they could not read or zoom it, 12% did not understand the page (5% before), and Generic moved from 19% to 18%.",
+      "rule_based_status": "compare",
+      "rule_based_next_step": "Ship the single button; re-test credibility with a readable image.",
       "rule_based_confidence": "moderate",
       "source": "helio_evidence",
-      "helio_compare_ids": []
+      "helio_compare_ids": ["cmwducq13000008jvrm2p5n83"]
+    },
+    {
+      "concept_key": "youtube channel",
+      "concept_id": "198",
+      "concept_title": "YouTube Channel",
+      "concept_display": "198 - YouTube Channel",
+      "weeks_seen": ["2026-11-05"],
+      "first_seen_week": "2026-11-05",
+      "last_seen_week": "2026-11-05",
+      "occurrence_count": 1,
+      "groups_seen": ["helio_evidence"],
+      "deck_refs": ["1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"],
+      "raw_finding_excerpts": [
+        "Test iteration: we can't yet separate the audience change from the structure change."
+      ],
+      "source_refs": [
+        {
+          "week_date": "2026-11-05",
+          "record_id": "everpure_2026_11_05",
+          "group": "helio_evidence",
+          "text": "Round 2 compared the restructured channel page (show rows: So We Built It, The Pure Report, The Data Wire, Demos, Customer Success) with the August baseline; about 86 to 88 of 100 responses so far, on an expert IT audience where August used a general panel. 25% called it an educational resource (24% in August); challenge content was found by 11% vs. 25% on the old page; Credible fell from 41% to 22%; subscribe intent from 19% to 13%; 15% would leave the page (8% in August)."
+        }
+      ],
+      "supporting_numbers": ["25", "24", "11", "41", "22", "19", "13"],
+      "comparison_cues": ["comparison", "baseline"],
+      "behavioral_signals": [],
+      "evidence_snapshot_rule_based": "Round 2 compared the restructured channel page (show rows: So We Built It, The Pure Report, The Data Wire, Demos, Customer Success) with the August baseline; about 86 to 88 of 100 responses so far, on an expert IT audience where August used a general panel. 25% called it an educational resource (24% in August); challenge content was found by 11% vs. 25% on the old page; Credible fell from 41% to 22%; subscribe intent from 19% to 13%; 15% would leave the page (8% in August).",
+      "rule_based_status": "compare",
+      "rule_based_next_step": "Re-run the old structure with the same audience before judging the redesign.",
+      "rule_based_confidence": "low",
+      "source": "helio_evidence",
+      "helio_compare_ids": ["cmw3s87h2000007k18q0lh33h"]
     }
   ]
 }
