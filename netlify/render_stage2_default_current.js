@@ -952,8 +952,11 @@ function buildNarrativeFindings(groups, statusInfo) {
   const preferredOrder = content.selection.findings_preferred_order;
   // Default cap is 3 (the historical norm); a curator can list a 4th preferred
   // title when a cycle genuinely has that many well-evidenced findings, capped
-  // at 4 so this doesn't grow unbounded from an accidental long list.
-  const maxFindings = Math.min(4, Math.max(3, preferredOrder.length));
+  // at 4 so this doesn't grow unbounded from an accidental long list. A longer
+  // issue (e.g. a multi-month window) can raise the ceiling to 6 with
+  // selection.max_findings.
+  const ceiling = Math.min(6, Math.max(4, Number(content.selection.max_findings) || 4));
+  const maxFindings = Math.min(ceiling, Math.max(3, preferredOrder.length));
   const candidates = eligibleGroups(groups);
   const picked = [];
   for (const title of preferredOrder) {
@@ -1140,6 +1143,7 @@ function buildStage2Brief() {
     executive_summary: executiveSummary,
     roundup_video:
       content.roundup_video && content.roundup_video.src ? content.roundup_video : null,
+    year_in_review: yearInReview(content.year_in_review),
     surfaced_findings: surfacedFindings.length
       ? surfacedFindings
       : [
@@ -1198,6 +1202,87 @@ function metricsMarkdown(metrics) {
     return `- **${m.label}: ${m.value}**${compare}`;
   });
   return [...lines, ""];
+}
+
+// Optional closing band for a year-end issue (content.year_in_review): stat tiles, a few
+// "awards" (each a true, sourced fact from the year's issues), and a quote of the year.
+// Returns null unless it has at least one stat, award, or quote.
+function yearInReview(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const str = (v) => (typeof v === "string" ? v.trim() : "");
+  const stats = (Array.isArray(raw.stats) ? raw.stats : [])
+    .map((x) => ({ value: str(x && x.value), label: str(x && x.label) }))
+    .filter((x) => x.value && x.label);
+  const awards = (Array.isArray(raw.awards) ? raw.awards : [])
+    .map((x) => ({
+      title: str(x && x.title),
+      value: str(x && x.value),
+      detail: str(x && x.detail),
+    }))
+    .filter((x) => x.title && (x.value || x.detail));
+  const quote =
+    raw.quote && str(raw.quote.text)
+      ? { text: str(raw.quote.text), context: str(raw.quote.context) }
+      : null;
+  if (!stats.length && !awards.length && !quote) return null;
+  return {
+    title: str(raw.title) || "The year in research",
+    intro: str(raw.intro),
+    stats,
+    awards,
+    quote,
+  };
+}
+
+function renderYearInReviewMarkdown(y) {
+  if (!y) return [];
+  const out = [`## ${y.title}`, ""];
+  if (y.intro) out.push(y.intro, "");
+  for (const s of y.stats) out.push(`- **${s.value}** ${s.label}`);
+  if (y.stats.length) out.push("");
+  for (const a of y.awards) {
+    out.push(`- **${a.title}:** ${[a.value, a.detail].filter(Boolean).join(" — ")}`);
+  }
+  if (y.awards.length) out.push("");
+  if (y.quote) {
+    out.push(`> “${y.quote.text}”`);
+    if (y.quote.context) out.push(`> — ${y.quote.context}`);
+    out.push("");
+  }
+  return out;
+}
+
+function renderYearInReviewHtml(y) {
+  if (!y) return "";
+  const parts = ['<section id="year-in-review" class="section section-dark year-review">'];
+  parts.push('<div class="wrapper">');
+  parts.push(sectionLabel(y.title));
+  if (y.intro) parts.push(`<p class="yir-intro">${escapeHtml(y.intro)}</p>`);
+  if (y.stats.length) {
+    parts.push('<div class="yir-stats">');
+    for (const s of y.stats) {
+      parts.push(
+        `<div class="yir-stat"><span class="stat-value">${escapeHtml(s.value)}</span><span class="yir-stat-label">${escapeHtml(s.label)}</span></div>`
+      );
+    }
+    parts.push("</div>");
+  }
+  if (y.awards.length) {
+    parts.push('<div class="yir-awards">');
+    for (const a of y.awards) {
+      parts.push(
+        `<div class="yir-award"><div class="yir-award-title">${escapeHtml(a.title)}</div>${a.value ? `<div class="yir-award-value">${escapeHtml(a.value)}</div>` : ""}${a.detail ? `<p class="yir-award-detail">${escapeHtml(a.detail)}</p>` : ""}</div>`
+      );
+    }
+    parts.push("</div>");
+  }
+  if (y.quote) {
+    parts.push(
+      `<blockquote class="yir-quote"><p>“${escapeHtml(y.quote.text)}”</p>${y.quote.context ? `<cite>${escapeHtml(y.quote.context)}</cite>` : ""}</blockquote>`
+    );
+  }
+  parts.push("</div></section>");
+  return parts.join("");
 }
 
 function renderMarkdown(data) {
@@ -1295,6 +1380,7 @@ function renderMarkdown(data) {
     "Feedback: Have feedback on how to improve the newsletter? Share it in [#research-and-discovery](https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ)."
   );
   out.push("");
+  out.push(...renderYearInReviewMarkdown(data.year_in_review));
   return out.join("\n");
 }
 
@@ -1501,6 +1587,20 @@ ${HERO_MESH_CSS}
 .section-dark { background: var(--sidebar); color: var(--sidebar-fg); border-top:2px solid var(--orange-100); }
 .section-mint { background: var(--mint-400); border-top:2px solid var(--orange-100); border-bottom:2px solid var(--orange-100); }
 .section-label { display:flex; align-items:baseline; }
+.year-review .section-title { color: var(--sidebar-fg); }
+.yir-intro { margin:20px 0 0; max-width:760px; font-size:var(--text-h4); line-height:1.75; color: rgba(255,245,227,0.82); }
+.yir-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0; margin-top:40px; border-top:1px solid rgba(255,245,227,0.14); border-left:1px solid rgba(255,245,227,0.14); }
+.yir-stat { display:flex; flex-direction:column; gap:8px; padding:24px 22px; border-right:1px solid rgba(255,245,227,0.14); border-bottom:1px solid rgba(255,245,227,0.14); }
+.yir-stat .stat-value { font-size:36px; }
+.yir-stat-label { font-size:var(--text-label); color: rgba(255,245,227,0.6); line-height:1.45; }
+.yir-awards { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; margin-top:44px; }
+.yir-award { padding:24px 24px 22px; border:1px solid rgba(255,245,227,0.14); border-radius:8px; background: rgba(255,245,227,0.03); }
+.yir-award-title { font-size:var(--text-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--orange-100); }
+.yir-award-value { margin-top:10px; font-size:22px; font-weight:700; line-height:1.3; color: var(--sidebar-fg); }
+.yir-award-detail { margin:10px 0 0; font-size:var(--text-base); line-height:1.65; color: rgba(255,245,227,0.72); }
+.yir-quote { margin:44px 0 0; padding:0 0 0 24px; border-left:3px solid var(--primary); }
+.yir-quote p { margin:0; font-size:var(--text-h4); line-height:1.7; color: var(--sidebar-fg); }
+.yir-quote cite { display:block; margin-top:10px; font-style:normal; font-size:var(--text-label); color: rgba(255,245,227,0.55); }
 .section-title { font-size:var(--text-h2); font-weight:500; line-height:1.5; }
 .findings { display:flex; flex-direction:column; gap:0; margin-top:40px; }
 .dispatch-finding { padding-bottom:52px; margin-bottom:52px; border-bottom:2px solid var(--orange-100); }
@@ -1596,9 +1696,12 @@ ${HERO_MESH_CSS}
   .question + .question { padding-left:0; border-left:none; padding-top:0; }
   .questions--two-up .question:nth-child(even) { padding-left:0; border-left:none; }
   .questions--two-up .question:nth-child(n+3) { border-top:none; }
+  .yir-awards { grid-template-columns:1fr; }
 }
 @media (max-width: 480px) {
   .stat-chips { grid-template-columns:1fr; }
+  .yir-stats { grid-template-columns:1fr 1fr; }
+  .yir-stat .stat-value { font-size:30px; }
 }
 
     /* Issue 02 unresolved layout refinement: use a wider 2-up layout, and let the last item span when the count is odd. */
@@ -1708,6 +1811,8 @@ ${HERO_MESH_CSS}
     '<p class="feedback-note">Have feedback on how to improve the newsletter? Share it in <a href="https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ">#research-and-discovery</a>.</p>'
   );
   html.push("</div></section>");
+
+  html.push(renderYearInReviewHtml(data.year_in_review));
 
   html.push('<footer class="footer"><div class="wrapper footer-inner">');
   html.push("<span>Everpure User Research Program</span>");

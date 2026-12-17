@@ -208,3 +208,116 @@ test("without a window the newsletter keeps the 30-day labels, and past issue nu
   assert.ok(html.includes('<div class="cycle-note">30-day research cycle</div>'));
   assert.ok(html.includes("<span>Monthly Research Roundup · Issue 05 · August 2026</span>"));
 });
+
+test("content.year_in_review renders a closing band in the HTML, markdown, and JSON", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "issue-window-yir-"));
+  const data = path.join(tmp, "data");
+  fs.mkdirSync(data, { recursive: true });
+  fs.mkdirSync(path.join(tmp, "newsletter"), { recursive: true });
+  fs.writeFileSync(path.join(data, "weeks.json"), JSON.stringify([{ week_date: "2026-12-10" }]));
+  fs.writeFileSync(
+    path.join(data, "evidence-packs-default-30d.json"),
+    JSON.stringify({ packs: [] })
+  );
+  const contentFile = path.join(tmp, "content.json");
+  fs.writeFileSync(
+    contentFile,
+    JSON.stringify({
+      executive_summary: "Summary.",
+      year_in_review: {
+        title: "2026 in research",
+        intro: "Eight issues & counting.",
+        stats: [
+          { value: "8", label: "issues" },
+          { value: "", label: "dropped (no value)" },
+        ],
+        awards: [{ title: "Biggest glow-up", value: "26% → 83%", detail: "EDC sentiment" }],
+        quote: { text: "I dont want to go on a scroll journey.", context: "A participant" },
+      },
+    })
+  );
+  execFileSync("node", [path.join(ROOT, "netlify", "render_stage2_default_current.js"), tmp], {
+    stdio: "pipe",
+    env: { ...process.env, STAGE2_CONTENT_FILE: contentFile, ISSUE_WINDOW_FILE: NO_WINDOW },
+  });
+  const read = (f) => fs.readFileSync(path.join(tmp, "newsletter", f), "utf8");
+  const json = JSON.parse(read("default.json"));
+  assert.strictEqual(json.year_in_review.stats.length, 1, "a stat without a value is dropped");
+  const html = read("default.html");
+  assert.ok(html.includes('<section id="year-in-review"'));
+  assert.ok(html.includes("Eight issues &amp; counting."), "copy is escaped");
+  assert.ok(
+    html.includes('<span class="stat-value">8</span>'),
+    "stat tiles count up like the masthead"
+  );
+  assert.ok(html.indexOf('id="year-in-review"') > html.indexOf('id="recommended-actions"'));
+  assert.ok(read("default.md").includes("- **Biggest glow-up:** 26% → 83% — EDC sentiment"));
+
+  // without the block there's no band
+  fs.writeFileSync(contentFile, JSON.stringify({ executive_summary: "Summary." }));
+  execFileSync("node", [path.join(ROOT, "netlify", "render_stage2_default_current.js"), tmp], {
+    stdio: "pipe",
+    env: { ...process.env, STAGE2_CONTENT_FILE: contentFile, ISSUE_WINDOW_FILE: NO_WINDOW },
+  });
+  assert.strictEqual(JSON.parse(read("default.json")).year_in_review, null);
+  assert.ok(!read("default.html").includes('id="year-in-review"'));
+});
+
+test("selection.max_findings lets a longer issue show up to 6 findings", () => {
+  const titles = [
+    "Alpha Page",
+    "Bravo Page",
+    "Charlie Page",
+    "Delta Page",
+    "Echo Page",
+    "Foxtrot Page",
+    "Golf Page",
+  ];
+  const pack = (title, i) => ({
+    concept_key: title.toLowerCase(),
+    concept_title: title,
+    concept_display: title,
+    weeks_seen: [`2026-12-0${(i % 9) + 1}`],
+    first_seen_week: `2026-12-0${(i % 9) + 1}`,
+    last_seen_week: `2026-12-0${(i % 9) + 1}`,
+    occurrence_count: 1,
+    deck_refs: [],
+    source_refs: [],
+    raw_finding_excerpts: [],
+    comparison_cues: [],
+    behavioral_signals: [],
+  });
+  const findingsFor = (selection) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "issue-window-cap-"));
+    const data = path.join(tmp, "data");
+    fs.mkdirSync(data, { recursive: true });
+    fs.mkdirSync(path.join(tmp, "newsletter"), { recursive: true });
+    fs.writeFileSync(path.join(data, "weeks.json"), JSON.stringify([{ week_date: "2026-12-10" }]));
+    fs.writeFileSync(
+      path.join(data, "evidence-packs-default-30d.json"),
+      JSON.stringify({ packs: titles.map(pack) })
+    );
+    const contentFile = path.join(tmp, "content.json");
+    fs.writeFileSync(contentFile, JSON.stringify({ executive_summary: "Summary.", selection }));
+    execFileSync("node", [path.join(ROOT, "netlify", "render_stage2_default_current.js"), tmp], {
+      stdio: "pipe",
+      env: { ...process.env, STAGE2_CONTENT_FILE: contentFile, ISSUE_WINDOW_FILE: NO_WINDOW },
+    });
+    const out = JSON.parse(fs.readFileSync(path.join(tmp, "newsletter", "default.json"), "utf8"));
+    return out.surfaced_findings.map((f) => f.title);
+  };
+  assert.strictEqual(
+    findingsFor({ findings_preferred_order: titles }).length,
+    4,
+    "default ceiling"
+  );
+  assert.deepStrictEqual(
+    findingsFor({ findings_preferred_order: titles, max_findings: 6 }),
+    titles.slice(0, 6)
+  );
+  assert.strictEqual(
+    findingsFor({ findings_preferred_order: titles, max_findings: 99 }).length,
+    6,
+    "never more than 6"
+  );
+});
