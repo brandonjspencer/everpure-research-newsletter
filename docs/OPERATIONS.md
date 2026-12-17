@@ -341,10 +341,10 @@ The default brief's masthead and footer labels can be overridden per issue in
 `default-current.json`: `masthead.tag` ("Monthly"), `masthead.cycle_note` (defaults to the window),
 `masthead.series` ("Monthly Research Roundup"), and a top-level `title`. A longer issue can raise the findings
 ceiling from 4 to at most 6 with `selection.max_findings` (list that many titles in
-`findings_preferred_order`), and a year-end issue can add a closing `year_in_review` band — `title`,
+`findings_preferred_order`) and the action cap from 5 to at most 8 with `selection.max_actions`, and a year-end issue can add a closing `year_in_review` band — `title`,
 `intro`, `stats` (`[{value, label}]`, tiles that count up), `awards` (`[{title, value, detail}]`, each a
-true, sourced fact from the year's issues), and a `quote` (`{text, context}`, real participant words
-only). It renders after Recommended Actions and in the markdown/JSON; absent, nothing changes.
+true, sourced fact from the year's issues), a `quote` (`{text, context}`, real participant words
+only), and an `outro` line. The band closes the issue, so the feedback line moves to its end. It renders after Recommended Actions and in the markdown/JSON; absent, nothing changes.
 
 Before widening, check the fetch caps still reach the whole window: CI keeps the 17 most recent
 decks (`GOOGLE_FETCH_LIMIT`) and the 12 most recently referenced Helio comparisons

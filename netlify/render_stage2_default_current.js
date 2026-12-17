@@ -1041,6 +1041,12 @@ function buildUnresolvedQuestions(groups, statusInfo) {
 // independently re-rank the full eligible pool, which can pad the section
 // with a topic the reader never saw a Finding/Comparison/Unresolved item for
 // (an orphaned action with no upstream context).
+// Five actions is the norm; a longer issue can raise it (to at most 8) with
+// selection.max_actions so every surfaced topic keeps its next move.
+function maxActions() {
+  return Math.min(8, Math.max(5, Number(content.selection.max_actions) || 5));
+}
+
 function buildRecommendedActions(groups, statusInfo, sourceActions, topicTitles = []) {
   const orderedTitles = [...new Set(topicTitles.map((t) => canonicalTopicTitle(t)))];
   const candidates = eligibleGroups(groups);
@@ -1051,7 +1057,7 @@ function buildRecommendedActions(groups, statusInfo, sourceActions, topicTitles 
   }
   return uniqueActions(actions)
     .filter((item) => !isNewsletterSelfTestAction(item) && !isInternalOperationalAction(item))
-    .slice(0, 5);
+    .slice(0, maxActions());
 }
 
 function buildExecutiveSummaryFromBrief(findings, comparisons, unresolved) {
@@ -1207,6 +1213,11 @@ function metricsMarkdown(metrics) {
 // Optional closing band for a year-end issue (content.year_in_review): stat tiles, a few
 // "awards" (each a true, sourced fact from the year's issues), and a quote of the year.
 // Returns null unless it has at least one stat, award, or quote.
+const FEEDBACK_HTML =
+  '<p class="feedback-note">Have feedback on how to improve the newsletter? Share it in <a href="https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ">#research-and-discovery</a>.</p>';
+const FEEDBACK_MD =
+  "Feedback: Have feedback on how to improve the newsletter? Share it in [#research-and-discovery](https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ).";
+
 function yearInReview(raw) {
   if (!raw || typeof raw !== "object") return null;
   const str = (v) => (typeof v === "string" ? v.trim() : "");
@@ -1231,6 +1242,7 @@ function yearInReview(raw) {
     stats,
     awards,
     quote,
+    outro: str(raw.outro),
   };
 }
 
@@ -1249,6 +1261,7 @@ function renderYearInReviewMarkdown(y) {
     if (y.quote.context) out.push(`> — ${y.quote.context}`);
     out.push("");
   }
+  if (y.outro) out.push(y.outro, "");
   return out;
 }
 
@@ -1281,6 +1294,9 @@ function renderYearInReviewHtml(y) {
       `<blockquote class="yir-quote"><p>“${escapeHtml(y.quote.text)}”</p>${y.quote.context ? `<cite>${escapeHtml(y.quote.context)}</cite>` : ""}</blockquote>`
     );
   }
+  if (y.outro) parts.push(`<p class="yir-outro">${escapeHtml(y.outro)}</p>`);
+  // The band closes the issue, so the feedback line moves to its end.
+  parts.push(FEEDBACK_HTML.replace('class="feedback-note"', 'class="feedback-note yir-feedback"'));
   parts.push("</div></section>");
   return parts.join("");
 }
@@ -1376,11 +1392,9 @@ function renderMarkdown(data) {
   out.push("");
   out.push(data.note);
   out.push("");
-  out.push(
-    "Feedback: Have feedback on how to improve the newsletter? Share it in [#research-and-discovery](https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ)."
-  );
-  out.push("");
   out.push(...renderYearInReviewMarkdown(data.year_in_review));
+  out.push(FEEDBACK_MD);
+  out.push("");
   return out.join("\n");
 }
 
@@ -1600,6 +1614,9 @@ ${HERO_MESH_CSS}
 .yir-award-detail { margin:10px 0 0; font-size:var(--text-base); line-height:1.65; color: rgba(255,245,227,0.72); }
 .yir-quote { margin:44px 0 0; padding:0 0 0 24px; border-left:3px solid var(--primary); }
 .yir-quote p { margin:0; font-size:var(--text-h4); line-height:1.7; color: var(--sidebar-fg); }
+.yir-outro { margin:40px 0 0; font-size:var(--text-h4); line-height:1.7; color: var(--sidebar-fg); }
+.yir-feedback { margin-top:28px; color: rgba(255,245,227,0.6); }
+.yir-feedback a { color: var(--orange-100); }
 .yir-quote cite { display:block; margin-top:10px; font-style:normal; font-size:var(--text-label); color: rgba(255,245,227,0.55); }
 .section-title { font-size:var(--text-h2); font-weight:500; line-height:1.5; }
 .findings { display:flex; flex-direction:column; gap:0; margin-top:40px; }
@@ -1807,9 +1824,7 @@ ${HERO_MESH_CSS}
   });
   html.push("</div>");
   html.push(`<p class="note">${escapeHtml(data.note)}</p>`);
-  html.push(
-    '<p class="feedback-note">Have feedback on how to improve the newsletter? Share it in <a href="https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ">#research-and-discovery</a>.</p>'
-  );
+  if (!data.year_in_review) html.push(FEEDBACK_HTML);
   html.push("</div></section>");
 
   html.push(renderYearInReviewHtml(data.year_in_review));

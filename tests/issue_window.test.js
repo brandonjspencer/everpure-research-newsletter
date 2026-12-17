@@ -233,6 +233,7 @@ test("content.year_in_review renders a closing band in the HTML, markdown, and J
         ],
         awards: [{ title: "Biggest glow-up", value: "26% → 83%", detail: "EDC sentiment" }],
         quote: { text: "I dont want to go on a scroll journey.", context: "A participant" },
+        outro: "See you in 2027.",
       },
     })
   );
@@ -252,6 +253,13 @@ test("content.year_in_review renders a closing band in the HTML, markdown, and J
   );
   assert.ok(html.indexOf('id="year-in-review"') > html.indexOf('id="recommended-actions"'));
   assert.ok(read("default.md").includes("- **Biggest glow-up:** 26% → 83% — EDC sentiment"));
+  // the band closes the issue: its outro, then the feedback line, come after everything else
+  const band = html.slice(html.indexOf('id="year-in-review"'));
+  assert.ok(band.indexOf('class="yir-outro">See you in 2027.') > band.indexOf("yir-quote"));
+  assert.strictEqual((html.match(/class="feedback-note/g) || []).length, 1, "one feedback line");
+  assert.ok(band.includes('class="feedback-note yir-feedback"'));
+  const md = read("default.md");
+  assert.ok(md.indexOf("See you in 2027.") < md.indexOf("Feedback: Have feedback"));
 
   // without the block there's no band
   fs.writeFileSync(contentFile, JSON.stringify({ executive_summary: "Summary." }));
@@ -261,6 +269,7 @@ test("content.year_in_review renders a closing band in the HTML, markdown, and J
   });
   assert.strictEqual(JSON.parse(read("default.json")).year_in_review, null);
   assert.ok(!read("default.html").includes('id="year-in-review"'));
+  assert.ok(read("default.html").includes('<p class="feedback-note">'), "feedback stays put");
 });
 
 test("selection.max_findings lets a longer issue show up to 6 findings", () => {
@@ -287,7 +296,7 @@ test("selection.max_findings lets a longer issue show up to 6 findings", () => {
     comparison_cues: [],
     behavioral_signals: [],
   });
-  const findingsFor = (selection) => {
+  const briefFor = (selection) => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "issue-window-cap-"));
     const data = path.join(tmp, "data");
     fs.mkdirSync(data, { recursive: true });
@@ -303,9 +312,9 @@ test("selection.max_findings lets a longer issue show up to 6 findings", () => {
       stdio: "pipe",
       env: { ...process.env, STAGE2_CONTENT_FILE: contentFile, ISSUE_WINDOW_FILE: NO_WINDOW },
     });
-    const out = JSON.parse(fs.readFileSync(path.join(tmp, "newsletter", "default.json"), "utf8"));
-    return out.surfaced_findings.map((f) => f.title);
+    return JSON.parse(fs.readFileSync(path.join(tmp, "newsletter", "default.json"), "utf8"));
   };
+  const findingsFor = (selection) => briefFor(selection).surfaced_findings.map((f) => f.title);
   assert.strictEqual(
     findingsFor({ findings_preferred_order: titles }).length,
     4,
@@ -320,4 +329,10 @@ test("selection.max_findings lets a longer issue show up to 6 findings", () => {
     6,
     "never more than 6"
   );
+  // selection.max_actions lifts the 5-action cap (to at most 8) so every topic keeps an action
+  const actionsFor = (extra) =>
+    briefFor({ findings_preferred_order: titles, max_findings: 6, ...extra }).next_actions.length;
+  assert.strictEqual(actionsFor({}), 5, "default cap");
+  assert.strictEqual(actionsFor({ max_actions: 6 }), 6);
+  assert.ok(actionsFor({ max_actions: 99 }) <= 8, "never more than 8");
 });
