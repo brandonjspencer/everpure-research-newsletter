@@ -27,7 +27,7 @@
   },
   "topics": {
     "platform_menu": {
-      "finding_statement": "Two more rounds made the case for one structure and left the name open. Folding Products into “Platform & Products” removed the tab that pulled people away: 70% found storage as a service, against 38–46% for last round's menus with their own Products tab. Larger orange link titles won back most of the findability the new menu copy cost (63% vs. 39% with grey). The name is still a positioning call, and “AI Data Readiness” is out of the running: about 1 in 3 expected a readiness guide, and it was the least preferred name (21%).",
+      "finding_statement": "Folding Products into one “Platform & Products” menu made storage much easier to find, because no second tab pulled people away. Larger orange link titles helped too. The menu's name is still open: a name changes how people describe Everpure more than what they can find, and “AI Data Readiness” is out of the running.",
       "metrics": [
         {
           "label": "Found storage as a service",
@@ -82,7 +82,7 @@
       }
     },
     "products_menu": {
-      "finding_statement": "Of two split layouts for the Products menu, the one that keeps the fleet tools under Infrastructure worked better than a separate “Data & Fleet Management” column (Universal Data Intelligence found by 40% vs. 16%). And links work best when they say what the product does: 46% preferred product marketing's short descriptions, against 18% for names only. One link stayed stubborn: fleet monitoring was found by only 14–22% of people in every version, two rounds running.",
+      "finding_statement": "Product links work best when they say what each product does. People preferred short descriptions to bare names by more than two to one. Keeping the fleet tools under Infrastructure also beat giving them a column of their own, which made other products harder to find. One link still trips people up: only about 1 in 5 can find fleet monitoring.",
       "metrics": [
         {
           "label": "Found Universal Data Intelligence",
@@ -134,7 +134,7 @@
       }
     },
     "imm_team_newsletter": {
-      "finding_statement": "Everpure's monthly customer email, from the Integrated Marketing (IMM) team, now reads as what it is. With a clear name (“Fleet Notes”) and a numbered contents list, 55% on desktop and 51% on phones called it a newsletter, against 25% for the original. The Q&A-invite misread fell from 34% to 5–7%. The new risk is a sales feel: 22–32% now read it as a pitch, up from 15%. The panel isn't confirmed to overlap with Everpure's customers, so read this as a behavioral pattern, not a customer verdict.",
+      "finding_statement": "Everpure's monthly customer email, from the Integrated Marketing (IMM) team, finally reads as a newsletter. A clear name (“Fleet Notes”) and a numbered contents list doubled the share of people who saw it as one, and almost nobody mistakes it for a Q&A invite anymore. The new risk is that more people read it as a sales pitch. The test panel wasn't confirmed to be customers, so treat this as a pattern, not a verdict.",
       "metrics": [
         {
           "label": "Read it as a newsletter",
@@ -191,7 +191,7 @@
       }
     },
     "test_drive": {
-      "finding_statement": "Every label makes a promise, and people hold you to it. On the FlashArray page, “See It in Action” drew the most first clicks (40%), but 52% expected a recorded video, and “Try It Free” had 53% expecting a trial to install. On the Test Drive landing page, where people sign up for a hands-on lab, a checklist beside the form made the offer clear in interim results (109 of 150 responses): 81% understood it and 74% would likely sign up, against 56% and 54% on the live page.",
+      "finding_statement": "Button labels make promises, and people hold you to them. “See It in Action” got the most first clicks, but half the people expected a video, not a hands-on lab. “Try It Free” made half expect software to install. On the Test Drive sign-up page, a checklist of what you'll do in the lab made the offer far clearer, in interim results.",
       "metrics": [
         {
           "label": "Clicked “See It in Action” first",
@@ -243,7 +243,7 @@
       }
     },
     "customer_quotes": {
-      "finding_statement": "People trust the words in a customer quote, not the design around it. Across four designs, 70–78% pointed to the quote text as what built their trust, and only 2–8% to the photo, even in designs built around a big one. The Photo Card was the most believable (62%) and best understood (88%), the Bold Quote was picked least (14%), and vague wording read as fake.",
+      "finding_statement": "People trust what a customer says, not how the quote is dressed up. Across four designs, about three in four pointed to the words as what built their trust, and hardly anyone to the photo. The Photo Card design was the most believable, and vague wording made quotes feel less believable.",
       "metrics": [
         {
           "label": "Said the quote text built trust",
@@ -292,7 +292,7 @@
       }
     },
     "platform_updates_page": {
-      "finding_statement": "A dated list of product changes reads as exactly that: 73% of 100 IT and business buyers called the Platform Updates page a log of product updates and release notes. Filters beat search as the way in (34% clicked the product filter first, 4% the search box), and 75% said the page helps them judge how fast Everpure is improving.",
+      "finding_statement": "A dated list of product changes, newest first, reads exactly as intended: nearly three in four buyers called the Platform Updates page a release log, and almost everyone could tell how recent the updates were. The product filter was the most common way in, almost no one started with search, and three in four said the page helps them judge how fast Everpure is improving.",
       "metrics": [
         {
           "label": "Read it as a release log",
@@ -347,7 +347,7 @@
       }
     },
     "netapp_comparison_page": {
-      "comparison_statement": "Round 2 of the “Everpure vs. NetApp” page leads with one main button and shows NetApp's side in two tables. The button worked: 52% chose “See the Full Comparison” as their next step, while the first test's top choice drew 29%. Whether the page still feels one-sided can't be read yet, because the tables were a blurry screenshot.",
+      "comparison_statement": "Leading with one main button gave people a clear next step: half now pick “See the Full Comparison”, against 29% for the most popular choice before. Whether the “Everpure vs. NetApp” page still feels one-sided is unanswered, because the comparison tables in the test were too blurry to read.",
       "metrics": [
         {
           "label": "Chose “See the Full Comparison”",
@@ -379,7 +379,7 @@
       }
     },
     "youtube_channel": {
-      "comparison_statement": "The restructured YouTube channel page didn't change what people think the channel is for: 25% called it an educational resource, against 24% in August. Content organized around customer problems got harder to find (11% vs. 25%), and “Credible” fell from 41% to 22%. This is a Low-confidence, interim read (86 of 100 responses): the August test used a general panel and this one an expert IT audience, so the structure and the audience changed at once.",
+      "comparison_statement": "Reorganizing the YouTube channel into shows didn't change what people think it's for, and it made answers to their own problems harder to find. Fewer called it credible, too. But the audience changed along with the page (a general panel in August, IT experts now) and results are still coming in, so this is a Low-confidence read until the old layout is tested with the same people.",
       "metrics": [
         {
           "label": "Called it an educational resource",
