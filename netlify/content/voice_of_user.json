@@ -1,7 +1,43 @@
 {
   "note": "Curated 'Voice of the user' signals for the dashboard rotator. Each entry pairs a significant research signal (pattern) found across the Helio first-impression comprehension tests with the single most compelling REAL verbatim that represents it. Quotes are participant words — never paraphrase or edit them. Re-curate each cycle; if this file is absent or has no patterns, the rotator falls back to the harvested quote pool. Sources: Helio first-impression tests, July 2026 cycle (EDC Blueprint, Accelerate Live Stream, Contextual Intelligence, 1touch, Future of Storage) and October 2026 cycle (Platform Menu, Certified Refurbished, Newsroom).",
-  "source": "Helio first-impression tests · July & October 2026",
+  "source": "Helio first-impression tests · July, October, November & December 2026",
   "patterns": [
+    {
+      "signal": "“AI Data Readiness” promises a guide and reads as hype; it was the least preferred menu name in round 4.",
+      "quote": "Ai data readiness is an oxymoron so I have no idea. Modern models can already ingest and analyze essentially ANY data in any format, so if anything, it sounds, redundant and pointless.",
+      "topic": "Platform Menu",
+      "read": "miss"
+    },
+    {
+      "signal": "Without plain words, a menu label reads as jargon, and people say so bluntly.",
+      "quote": "It doesn't sound very informative. Has too much industry jargon, which can sound like AI slop.",
+      "topic": "Platform Menu",
+      "read": "miss"
+    },
+    {
+      "signal": "A name and a contents list tell readers what an email is before they read it.",
+      "quote": "The “about 4 minutes” and the numbered list at the top stood out first, I like knowing what’s in it before I scroll. The note from Rob saying it skips the pitch felt honest too, made me actually want to keep reading.",
+      "topic": "IMM Team Newsletter",
+      "read": "hit"
+    },
+    {
+      "signal": "Length is the new cost: busy readers want the point in the preview pane.",
+      "quote": "its long. I get 220 emails a day, so it needs to show the main content in the preview sectionin outlook. I dont want to go on a scroll journey.",
+      "topic": "IMM Team Newsletter",
+      "read": "barrier"
+    },
+    {
+      "signal": "Specific customer results persuade where claims don't.",
+      "quote": "What stands out is that I can now manage my whole fleet from Pure1. The Syntax's results are persuasive too where provisioning fell from a day to an hour an configuration errors dropped from 5% to under 1%. I also like that AI- driven changes are off by default and need my approval.",
+      "topic": "IMM Team Newsletter",
+      "read": "hit"
+    },
+    {
+      "signal": "Leading with the demo makes a newsletter read like a pitch.",
+      "quote": "seems like a sales funnel.",
+      "topic": "IMM Team Newsletter",
+      "read": "miss"
+    },
     {
       "signal": "A menu's name sets the story people expect — under “Data Management,” visitors expect Everpure to explain data management.",
       "quote": "My expectation is the following screen should be an explanation in how Everpure provides Data Management services.",
