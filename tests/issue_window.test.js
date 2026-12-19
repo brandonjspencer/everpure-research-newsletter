@@ -336,3 +336,32 @@ test("selection.max_findings lets a longer issue show up to 6 findings", () => {
   assert.strictEqual(actionsFor({ max_actions: 6 }), 6);
   assert.ok(actionsFor({ max_actions: 99 }) <= 8, "never more than 8");
 });
+
+test("an executive summary split with blank lines renders as paragraphs with a lead", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "issue-window-summary-"));
+  const data = path.join(tmp, "data");
+  fs.mkdirSync(data, { recursive: true });
+  fs.mkdirSync(path.join(tmp, "newsletter"), { recursive: true });
+  fs.writeFileSync(path.join(data, "weeks.json"), JSON.stringify([{ week_date: "2026-12-10" }]));
+  fs.writeFileSync(
+    path.join(data, "evidence-packs-default-30d.json"),
+    JSON.stringify({ packs: [] })
+  );
+  const contentFile = path.join(tmp, "content.json");
+  const render = (summary) => {
+    fs.writeFileSync(contentFile, JSON.stringify({ executive_summary: summary }));
+    execFileSync("node", [path.join(ROOT, "netlify", "render_stage2_default_current.js"), tmp], {
+      stdio: "pipe",
+      env: { ...process.env, STAGE2_CONTENT_FILE: contentFile, ISSUE_WINDOW_FILE: NO_WINDOW },
+    });
+    const read = (f) => fs.readFileSync(path.join(tmp, "newsletter", f), "utf8");
+    return { html: read("default.html"), md: read("default.md") };
+  };
+  const split = render("The lesson & the lead.\n\nThe proof.\n\nWhat's open.");
+  assert.ok(split.html.includes('<p class="brief-para brief-lead">The lesson &amp; the lead.</p>'));
+  assert.strictEqual((split.html.match(/class="brief-para/g) || []).length, 3);
+  assert.ok(split.md.includes("The lesson & the lead.\n\nThe proof.\n\nWhat's open."));
+  const single = render("One paragraph, as before.");
+  assert.ok(!single.html.includes('class="brief-para'), "a single paragraph renders unchanged");
+  assert.ok(single.html.includes("One paragraph, as before."));
+});

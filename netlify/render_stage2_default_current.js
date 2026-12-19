@@ -1301,6 +1301,23 @@ function renderYearInReviewHtml(y) {
   return parts.join("");
 }
 
+// The executive summary may be split into paragraphs with blank lines; the first of several
+// renders as a slightly larger lead. A single paragraph renders as before.
+function summaryParagraphs(text) {
+  return String(text || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+function summaryParagraphsHtml(text) {
+  const paras = summaryParagraphs(text);
+  if (paras.length <= 1) return escapeHtml(paras[0] || "");
+  return paras
+    .map((p, i) => `<p class="brief-para${i === 0 ? " brief-lead" : ""}">${escapeHtml(p)}</p>`)
+    .join("");
+}
+
 function renderMarkdown(data) {
   const out = [];
   out.push(`# ${data.title}`);
@@ -1315,7 +1332,7 @@ function renderMarkdown(data) {
     );
     out.push("");
   }
-  out.push(data.executive_summary);
+  out.push(summaryParagraphs(data.executive_summary).join("\n\n"));
   out.push("");
   out.push("## Research Findings");
   out.push("");
@@ -1597,6 +1614,9 @@ ${HERO_MESH_CSS}
 .brief-index { font-size:var(--text-label); font-weight:700; color:var(--primary-fg); opacity:0.4; letter-spacing:.16em; text-transform:uppercase; }
 .brief-title { margin-top:6px; font-size:var(--text-base); font-weight:500; color:var(--primary-fg); opacity:0.55; }
 .brief-copy { padding:56px 0 56px 40px; font-size:var(--text-h4); line-height:1.85; color:var(--primary-fg); }
+.brief-para { margin:0 0 18px; line-height:1.7; }
+.brief-para:last-child { margin-bottom:0; }
+.brief-lead { font-size:1.3em; line-height:1.45; font-weight:500; margin-bottom:22px; }
 .section { padding:68px 0 72px; }
 .section-dark { background: var(--sidebar); color: var(--sidebar-fg); border-top:2px solid var(--orange-100); }
 .section-mint { background: var(--mint-400); border-top:2px solid var(--orange-100); border-bottom:2px solid var(--orange-100); }
@@ -1775,7 +1795,7 @@ ${HERO_MESH_CSS}
     '<div class="brief-sidebar"><div class="brief-index">00</div><div class="brief-title">The Roundup</div></div>'
   );
   html.push(
-    `<div class="brief-copy">${renderRoundupVideo(data.roundup_video)}${escapeHtml(data.executive_summary)}</div>`
+    `<div class="brief-copy">${renderRoundupVideo(data.roundup_video)}${summaryParagraphsHtml(data.executive_summary)}</div>`
   );
   html.push("</div></section>");
 
