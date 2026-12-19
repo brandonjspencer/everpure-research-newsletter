@@ -15,6 +15,7 @@ const {
   HERO_MESH_DIV,
 } = require("./dashboard_theme");
 const { loadIssueWindow, inWindow } = require("./issue_window");
+const { renderFindingVisual, FINDING_VISUAL_CSS } = require("./finding_visuals");
 
 function ensureDir(p) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -911,6 +912,7 @@ function findingFromGroup(group) {
     // Optional short qualifier (e.g. "baseline") so a quote carried forward from
     // an earlier test round isn't misread as feedback on the round just described.
     respondent_quote_context: content.topics[topicKey(title)]?.respondent_quote_context || "",
+    visual: content.topics[topicKey(title)]?.visual || null,
     // Optional structured metrics, rendered as a scannable stat-chip grid above
     // the EVIDENCE prose so the numbers read at a glance instead of being buried
     // in a paragraph. Each: {label, value, compare?, compare_label?, good?
@@ -1493,6 +1495,7 @@ function renderFinding(item, idx, isLast) {
     </div>
     <p class="finding-copy${quote ? " finding-copy--quoted" : ""}">${escapeHtml(item.finding_statement)}${quote ? "" : ` ${sourceInline}`}</p>
     ${quote ? `<p class="finding-quote"><span class="finding-quote-label">Respondent quote${item.respondent_quote_context ? ` (${escapeHtml(item.respondent_quote_context)})` : ""}:</span> &ldquo;${escapeHtml(quote)}&rdquo; ${sourceInline}</p>` : ""}
+    ${renderFindingVisual(item.visual)}
     <div class="finding-columns">
       <div class="finding-col evidence-col">
         <div class="mini-head"><span>EVIDENCE</span><div class="mini-line"></div></div>
@@ -1621,6 +1624,7 @@ ${HERO_MESH_CSS}
 .section-dark { background: var(--sidebar); color: var(--sidebar-fg); border-top:2px solid var(--orange-100); }
 .section-mint { background: var(--mint-400); border-top:2px solid var(--orange-100); border-bottom:2px solid var(--orange-100); }
 .section-label { display:flex; align-items:baseline; }
+${FINDING_VISUAL_CSS}
 .year-review .section-title { color: var(--sidebar-fg); }
 .yir-intro { margin:20px 0 0; max-width:760px; font-size:var(--text-h4); line-height:1.75; color: rgba(255,245,227,0.82); }
 .yir-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:0; margin-top:40px; border-top:1px solid rgba(255,245,227,0.14); border-left:1px solid rgba(255,245,227,0.14); }

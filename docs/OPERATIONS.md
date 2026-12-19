@@ -282,6 +282,17 @@ and shows nothing when none qualifies. Use **only real participant words** — n
 (e.g. "Watch a Demo"), product tagline, or analyst paraphrase. Omit the field for topics without
 a compelling quote.
 
+A finding topic may also carry a `visual`: an abstract picture of what was tested beside a small chart
+of its headline result (`netlify/finding_visuals.js`), rendered between the quote and the EVIDENCE
+columns. `kind` picks the schematic (`nav-menu`, `mega-menu`, `email`, `buttons`, `quote-card`,
+`release-log`, each with a few labels such as `tabs`, `columns`, `name`, `buttons`, `filters`), and
+either `bars` (`[{label, value | range: [low, high], focus}]`, percentages on one 0–100% scale, the
+`focus` bar in Pure Orange and the rest muted) under a `chart_title`, or `callouts`
+(`[{icon: "play" | "install", value, label, from}]`). Add `alt` (the chart's numbers in words) and a
+`caption` with the source and date. Every number must match the finding's metrics; the module uses
+only brand palette colors and draws placeholder bars, not invented copy, for anything the test didn't
+name.
+
 Comparison topics accept the same `metrics` stat chips as findings (rendered dark, above the
 CRITERIA text) and an optional `confidence_override` — otherwise a comparison's confidence comes from
 its evidence pack.
