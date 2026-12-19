@@ -37,6 +37,8 @@ test("loadIssueWindow applies only while the latest week is inside the window", 
   });
   assert.ok(loadIssueWindow("2026-10-17", file), "since is inclusive");
   assert.ok(loadIssueWindow("2026-12-16", file), "until is inclusive");
+  // a record logged after `until` but still in the issue month keeps the window (the freeze is later)
+  assert.ok(loadIssueWindow("2026-12-17", file), "a late-December record doesn't drop the window");
   assert.strictEqual(loadIssueWindow("2027-01-07", file), null, "next cycle reverts to 30 days");
   assert.strictEqual(loadIssueWindow("2026-10-15", file), null);
   assert.strictEqual(loadIssueWindow(null, file), null);

@@ -63,7 +63,7 @@ before:
   evidence — it depends on that substrate.
 
 An issue normally covers the 30 days up to the latest research week; one issue can widen that
-via `netlify/content/issue_window.json` (applies only while the latest week falls inside it — see
+via `netlify/content/issue_window.json` (applies from `since` until the next month's research arrives; data stays bounded by its dates — see
 OPERATIONS.md "Custom issue window"). Issue numbers count frozen issues, so a skipped month doesn't
 skip a number.
 
