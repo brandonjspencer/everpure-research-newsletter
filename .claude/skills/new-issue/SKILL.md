@@ -86,6 +86,36 @@ stop at each approval gate until the user explicitly approves.**
    Keep EVIDENCE concrete (~250 chars, ceiling ~295), confidence labels evidence-backed, and
    respondent quotes verbatim-real (drop any that aren't a participant's own words). Author the
    top-level `executive_summary`, and never prefix a `recommended_action` with "Topic: ".
+
+   **Copy style: the owner's standing preferences (set during Issue 08).** Leadership copy should
+   read as a story. Put the numbers in the stat chips and the visuals.
+   - **Executive summary:** a one-sentence lead (the cycle's lesson), then two or three short
+     paragraphs separated by blank lines (`\n\n`; the first renders as a larger lead). Use at most two
+     or three numbers, as plain fractions ("half", "a quarter") rather than percentages. End with
+     what's still open. Aim for about 100–120 words. A dense paragraph of percentages reads as "a
+     pretty terrible write-up" to this owner.
+   - **Finding and comparison statements:** lead with what we learned, in plain words, then why it
+     matters. Use at most one number, about 50–75 words. Keep any required caveat (proxy panel,
+     interim results, an audience that changed) in the statement itself.
+   - **EVIDENCE (`proof_point`) and comparison criteria:** the one supporting detail or caveat the
+     chips and visual don't already show, about 100–190 characters.
+   - **A visual per finding (`topics.<key>.visual`):** an abstract schematic of what was tested
+     beside a chart of the headline result. Its numbers must match the finding's metrics. Use the
+     brand palette only, and placeholder bars, not invented copy, for anything the test didn't name.
+     Give it a caption with the source and date. See OPERATIONS.md "Editing the default brief's copy".
+   - **Rounding:** plain-language rounding must map to a verified number. Say "doubled", "half", or
+     "about 1 in 5" only when the source supports it, and recheck the source after every tightening
+     pass; shortened wording drifts (e.g. "contact them" becoming "call").
+   - **Personality:** welcome, especially at year-end, but never at the expense of accuracy or
+     translatability. Avoid slang or loaded words such as "glow-up", "lost it", or "honestly".
+   - **A longer issue:** raise `selection.max_findings` (up to 6) and `selection.max_actions`
+     (up to 8) so every topic keeps an action.
+   - **Year-end `year_in_review` band:** recount the stats from the frozen `default.json` files.
+     Every award must be a true, checkable fact sourced to a published issue. Pick awards that tell a
+     story together, such as "Plot twist" (six next steps sank intent) paired with "One-button wonder"
+     (one button sharpened the choice), and spread them across issues. Drop trivia: a caught typo was
+     judged too weak. Close with an `outro`; the feedback line then moves to the band's end.
+
 4. **Wider window?** If this issue covers more than the usual 30 days (e.g. a skipped month or a
    year-end wrap-up), set `netlify/content/issue_window.json` (`issue_month`, `since`, `until`) and
    merge it **before** the CI build that feeds the draft and the freeze — see OPERATIONS.md "Custom
@@ -104,12 +134,32 @@ Evidence Integrity → Research Synthesis → Reader Value → Section Role & Re
 Email Adaptation → Quality Control. Surface every flag; fix in `default-$MONTH.json` and
 re-render. Do not advance with unresolved QC blockers.
 
+Run it as **two independent reviewers in parallel** (subagents):
+
+- **Evidence Integrity:** every number, quote, and award checked against the decks, Helio, Notion,
+  and the frozen issues.
+- **Editorial:** the rest of the suite, plus the brand writing rules and the owner's editorial calls.
+
+Catches that recurred in Issue 08:
+
+- wording that credits the readout with a recommendation it didn't make, or repeats an earlier
+  round's advice that a later round superseded (always read the latest round's decision slide);
+- causal claims the data doesn't support;
+- "settled" or "worked" language on Medium items;
+- interim results stated as final;
+- selective numbers (5% when the range is 5–7%);
+- unexplained internal names (IMM, EDC);
+- figures that contradict an earlier frozen issue. Correct a prior issue's error openly, with one
+  line in the Note, rather than silently.
+
 ## Phase 4 — Review checklist ▶ APPROVAL GATE 1
 
 Present the rendered preview (`publish/newsletter/default.html`) and confirm the issue answers:
 **What did we learn? Why does it matter? How confident are we (evidence-backed)? What still needs
 clarity? What should happen next?** List anything still rough. **Ask the user to approve the
-issue for freeze. Do not proceed to Phase 5 without explicit approval.**
+issue for freeze. Do not proceed to Phase 5 without explicit approval.** Show the preview in the
+browser pane (the `publish-static` launch config serves `publish/`), and expect a few readability
+rounds: summary, statements, evidence, visuals, awards.
 
 ## Phase 5 — Freeze (only after approval)
 
@@ -132,6 +182,9 @@ issue for freeze. Do not proceed to Phase 5 without explicit approval.**
    ```
    Run `make check`, push, open the PR, and confirm CI is green. Merging republishes the frozen
    archive on the next deploy.
+5. **Stacked PRs:** if the issue's content PR is stacked on a code PR, don't let the base PR's merge
+   delete its branch until the content PR is retargeted to `main`. Deleting the base branch
+   auto-closes the stacked PR. In Issue 08 that closed #62 and needed a replacement, #63.
 
 ## Phase 6 — Distribution email ▶ APPROVAL GATE 2
 
