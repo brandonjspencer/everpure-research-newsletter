@@ -282,6 +282,17 @@ and shows nothing when none qualifies. Use **only real participant words** — n
 (e.g. "Watch a Demo"), product tagline, or analyst paraphrase. Omit the field for topics without
 a compelling quote.
 
+A finding topic may also carry a `visual`: an abstract picture of what was tested beside a small chart
+of its headline result (`netlify/finding_visuals.js`), rendered between the quote and the EVIDENCE
+columns. `kind` picks the schematic (`nav-menu`, `mega-menu`, `email`, `buttons`, `quote-card`,
+`release-log`, each with a few labels such as `tabs`, `columns`, `name`, `buttons`, `filters`), and
+either `bars` (`[{label, value | range: [low, high], focus}]`, percentages on one 0–100% scale, the
+`focus` bar in Pure Orange and the rest muted) under a `chart_title`, or `callouts`
+(`[{icon: "play" | "install", value, label, from}]`). Add `alt` (the chart's numbers in words) and a
+`caption` with the source and date. Every number must match the finding's metrics; the module uses
+only brand palette colors and draws placeholder bars, not invented copy, for anything the test didn't
+name.
+
 Comparison topics accept the same `metrics` stat chips as findings (rendered dark, above the
 CRITERIA text) and an optional `confidence_override` — otherwise a comparison's confidence comes from
 its evidence pack.
@@ -295,7 +306,7 @@ the archive (see "Site motion and the hero mesh").
 
 An optional top-level `executive_summary` replaces the auto-composed "This month's research is
 centered on…" summary. Prefer authoring it: the generic one names topics without saying what was
-learned, and it is composed from substrate that can differ between local and CI renders.
+learned, and it is composed from substrate that can differ between local and CI renders. Separate paragraphs with a blank line (`\n\n` in the JSON) to break up a dense summary: the first of several renders as a slightly larger lead.
 
 Action strings (`recommended_action`) must **not** start with "Topic: " — the renderer already
 prints the topic label, so a prefix doubles it ("**Newsroom:** Newsroom: …"; Issue 06 shipped
@@ -314,6 +325,43 @@ the full `evidence_packs.json` the freeze archives — but **only while the wind
 falls in `issue_month`**, so last cycle's overrides never leak into the next one. Replace or
 empty the file each cycle. Because CI applies it too, the freeze can follow the normal CI-deploy
 path and reproduce the reviewed render exactly.
+
+### Custom issue window (when an issue covers more than 30 days)
+
+An issue normally covers the 30 days up to the latest research week. To widen it for one issue (e.g.
+the 2026-12 year-end wrap-up covers everything since Issue 07 went out: `2026-10-17` to
+`2026-12-16`), set `netlify/content/issue_window.json` (data, not code):
+
+```json
+{ "issue_month": "2026-12", "since": "2026-10-17", "until": "2026-12-16" }
+```
+
+`netlify/issue_window.js` reads it for every stage that windows: `build_evidence_packs.js` (which
+packs the issue covers, written to the same `evidence_packs_default_30d.json` — every `*_30d` file
+name and the `marketing_activity_30d` preset stay as they are), the default brief's week count, issue
+month, title (`(61d)`) and masthead cycle note (`61-day research cycle · Oct 17 – Dec 16`), the
+activity log, and `apply_evidence_pack_overrides.js`, which matches the window's `issue_month`. The
+freeze manifest records `window_range`. **The window only applies while the latest research week
+falls inside `[since, until]`**, so the next cycle's build reverts to 30 days on its own; replace or
+empty the file for the next widened issue.
+
+Issue numbers count publication order — one more than the frozen `issues/YYYY-MM/` before the month
+— so a skipped month (there was no 2026-11 issue) doesn't skip a number.
+
+The default brief's masthead and footer labels can be overridden per issue in
+`default-current.json`: `masthead.tag` ("Monthly"), `masthead.cycle_note` (defaults to the window),
+`masthead.series` ("Monthly Research Roundup"), and a top-level `title`. A longer issue can raise the findings
+ceiling from 4 to at most 6 with `selection.max_findings` (list that many titles in
+`findings_preferred_order`) and the action cap from 5 to at most 8 with `selection.max_actions`, and a year-end issue can add a closing `year_in_review` band — `title`,
+`intro`, `stats` (`[{value, label}]`, tiles that count up), `awards` (`[{title, value, detail}]`, each a
+true, sourced fact from the year's issues), a `quote` (`{text, context}`, real participant words
+only), and an `outro` line. The band closes the issue, so the feedback line moves to its end. It renders after Recommended Actions and in the markdown/JSON; absent, nothing changes.
+
+Before widening, check the fetch caps still reach the whole window: CI keeps the 17 most recent
+decks (`GOOGLE_FETCH_LIMIT`) and the 12 most recently referenced Helio comparisons
+(`HELIO_FETCH_LIMIT`, unset in `deploy-pages.yml`, so the script default). Compare the decks and
+`/compare/` links the window's Notion records reference against `deck_content.json` and
+`helio_evidence.json`; for 2026-12 both caps had room to spare.
 
 ### Site motion and the hero mesh
 

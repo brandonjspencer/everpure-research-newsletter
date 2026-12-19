@@ -118,6 +118,7 @@ function main() {
     latest_week_date: maxWeekDate(weeks),
     default_issue: {
       window: defaultIssue.window || "30d",
+      ...(defaultIssue.window_range ? { window_range: defaultIssue.window_range } : {}),
       audience: defaultIssue.audience || "exec",
       tone: defaultIssue.tone || "strategic",
       path: `issues/${issueMonth}/default.html`,

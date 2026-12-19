@@ -365,6 +365,10 @@ const MOTION_REVEAL = [
   ".roundup-video",
   ".question",
   ".action-row",
+  ".finding-visual",
+  ".yir-stat",
+  ".yir-award",
+  ".yir-quote",
 ].join(",");
 
 function motionHead(prefix = "") {

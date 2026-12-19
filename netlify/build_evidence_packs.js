@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
+const { loadIssueWindow, inWindow } = require("./issue_window");
 
 function readJson(p, fallback = null) {
   try {
@@ -536,6 +537,8 @@ function main() {
   const latestDate = latestWeek ? new Date(`${latestWeek}T00:00:00Z`) : new Date();
   const cutoff = new Date(latestDate);
   cutoff.setUTCDate(cutoff.getUTCDate() - 30);
+  // A per-issue window (netlify/content/issue_window.json) replaces the 30-day cutoff.
+  const issueWindow = loadIssueWindow(latestWeek);
 
   const deckTextById = new Map();
   for (const item of deckItems) {
@@ -567,7 +570,9 @@ function main() {
     return a.concept_display.localeCompare(b.concept_display);
   });
   const default30 = allPacks.filter((p) =>
-    p.weeks_seen.some((w) => new Date(`${w}T00:00:00Z`) >= cutoff)
+    issueWindow
+      ? p.weeks_seen.some((w) => inWindow(w, issueWindow))
+      : p.weeks_seen.some((w) => new Date(`${w}T00:00:00Z`) >= cutoff)
   );
 
   const fullPayload = {
@@ -585,11 +590,19 @@ function main() {
   const defaultPayload = {
     generated_at: new Date().toISOString(),
     latest_week_date: latestWeek,
-    window: {
-      days: 30,
-      start: cutoff.toISOString().slice(0, 10),
-      end: latestWeek,
-    },
+    window: issueWindow
+      ? {
+          days: issueWindow.days,
+          start: issueWindow.since,
+          end: issueWindow.until,
+          issue_month: issueWindow.issue_month,
+          range_label: issueWindow.range_label,
+        }
+      : {
+          days: 30,
+          start: cutoff.toISOString().slice(0, 10),
+          end: latestWeek,
+        },
     pack_count: default30.length,
     packs: default30,
   };

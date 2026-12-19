@@ -1,0 +1,6 @@
+{
+  "note": "Optional per-issue research window (netlify/issue_window.js). Applies only while the latest research week falls between since and until; otherwise builds use the default 30-day window. 2026-12 is the year-end wrap-up: everything since Issue 07 went out on 2026-10-16.",
+  "issue_month": "2026-12",
+  "since": "2026-10-17",
+  "until": "2026-12-16"
+}

@@ -9,6 +9,7 @@ const {
   FAVICON_LINK,
   analyticsSnippet,
 } = require("./dashboard_theme");
+const { loadIssueWindow, inWindow } = require("./issue_window");
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -266,9 +267,9 @@ function buildThreadSummary(records) {
     .sort((a, b) => b.weeks_seen_count - a.weeks_seen_count || a.name.localeCompare(b.name));
 }
 
-function deriveSnapshot(summaryData, weeklyLog, deckSummary) {
+function deriveSnapshot(summaryData, weeklyLog, deckSummary, windowLabel = "30d") {
   return {
-    window: "30d",
+    window: windowLabel,
     weekly_updates: weeklyLog.length,
     tracked_items:
       summaryData.record_count || summaryData.item_count || summaryData.tracked_item_count || 0,
@@ -367,9 +368,9 @@ function buildComparisonWork(threads) {
   return items;
 }
 
-function buildHowToUseThisLog() {
+function buildHowToUseThisLog(days = 30) {
   return [
-    "Use this page to show research cadence and volume across the last 30 days, not to make final ship / hold calls.",
+    `Use this page to show research cadence and volume across the last ${days} days, not to make final ship / hold calls.`,
     "Treat repeated threads as signs of where research capacity is concentrating over multiple weekly updates.",
     "Use comparison work in flight to understand which decisions are narrowing, even when a final winner is not chosen yet.",
   ];
@@ -385,7 +386,9 @@ function buildMarkdown(payload) {
   lines.push("");
   lines.push(`- Weekly updates: ${payload.snapshot.weekly_updates}`);
   lines.push(`- Tracked items: ${payload.snapshot.tracked_items}`);
-  lines.push(`- Linked decks in 30d window: ${payload.snapshot.linked_decks_in_window}`);
+  lines.push(
+    `- Linked decks in ${payload.window} window: ${payload.snapshot.linked_decks_in_window}`
+  );
   lines.push(
     `- Decks with ingested text in site corpus: ${payload.snapshot.decks_with_ingested_text_available}`
   );
@@ -519,7 +522,7 @@ function buildHtml(payload) {
     <section class="grid" aria-label="snapshot">
       <div class="stat"><div class="label">Weekly updates</div><div class="value">${payload.snapshot.weekly_updates}</div></div>
       <div class="stat"><div class="label">Tracked items</div><div class="value">${payload.snapshot.tracked_items}</div></div>
-      <div class="stat"><div class="label">Linked decks in 30d window</div><div class="value">${payload.snapshot.linked_decks_in_window}</div></div>
+      <div class="stat"><div class="label">Linked decks in ${escapeHtml(payload.window)} window</div><div class="value">${payload.snapshot.linked_decks_in_window}</div></div>
       <div class="stat"><div class="label">Decks with ingested text in site corpus</div><div class="value">${payload.snapshot.decks_with_ingested_text_available}</div></div>
     </section>
 
@@ -595,8 +598,12 @@ function main() {
     Array.isArray(weeks) && weeks.length ? String(weeks[0].week_date || "") : "";
   const latest = latestWeekDate ? new Date(latestWeekDate + "T00:00:00Z") : null;
   const cutoff = latest ? new Date(latest.getTime() - 29 * 24 * 60 * 60 * 1000) : null;
+  // A per-issue window (netlify/content/issue_window.json) replaces the 30-day cutoff.
+  const issueWindow = loadIssueWindow(latestWeekDate);
+  const windowLabel = issueWindow ? issueWindow.label : "30d";
   const windowWeeks = Array.isArray(weeks)
     ? weeks.filter((week) => {
+        if (issueWindow) return inWindow(week.week_date, issueWindow);
         if (!cutoff) return true;
         const d = new Date(String(week.week_date || "") + "T00:00:00Z");
         return !Number.isNaN(d.getTime()) && d >= cutoff && d <= latest;
@@ -607,26 +614,27 @@ function main() {
   const weeklyActivityLog = groupByWeek(records);
   const threads = buildThreadSummary(records);
   const payload = {
-    title: "Everpure research activity log (30d)",
-    summary:
-      "A 30-day operations view of research cadence, volume, and active workstreams. Use this log to show what moved this month, where research effort is concentrating, and which comparisons are still in flight.",
-    window: "30d",
+    title: `Everpure research activity log (${windowLabel})`,
+    summary: issueWindow
+      ? `A ${issueWindow.days}-day operations view (${issueWindow.range_label}) of research cadence, volume, and active workstreams. Use this log to show what moved this cycle, where research effort is concentrating, and which comparisons are still in flight.`
+      : "A 30-day operations view of research cadence, volume, and active workstreams. Use this log to show what moved this month, where research effort is concentrating, and which comparisons are still in flight.",
+    window: windowLabel,
     audience: "marketing",
     tone: "detailed",
     preset: "marketing_activity_30d",
     defaults: {
-      window: "30d",
+      window: windowLabel,
       audience: "marketing",
       tone: "detailed",
       preset: "marketing_activity_30d",
     },
     generated_at: new Date().toISOString(),
-    snapshot: deriveSnapshot(summaryData, weeklyActivityLog, deckSummary),
+    snapshot: deriveSnapshot(summaryData, weeklyActivityLog, deckSummary, windowLabel),
     weekly_activity_log: weeklyActivityLog,
     active_workstreams: buildActiveWorkstreams(threads),
     repeated_research_threads: buildRepeatedThreads(threads),
     comparison_work_in_flight: buildComparisonWork(threads),
-    how_to_use_this_log: buildHowToUseThisLog(),
+    how_to_use_this_log: buildHowToUseThisLog(issueWindow ? issueWindow.days : 30),
   };
 
   const md = buildMarkdown(payload);

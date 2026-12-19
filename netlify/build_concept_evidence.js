@@ -363,7 +363,7 @@ function main() {
 
   const payload = {
     generated_at: new Date().toISOString(),
-    window: { days: 30 },
+    window: packPayload.window || { days: 30 },
     concept_count: conceptEvidence.length,
     with_evidence_count: conceptEvidence.filter((c) => c.evidence_found).length,
     concepts: conceptEvidence,

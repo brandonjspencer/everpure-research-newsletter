@@ -14,6 +14,8 @@ const {
   HERO_MESH_CSS,
   HERO_MESH_DIV,
 } = require("./dashboard_theme");
+const { loadIssueWindow, inWindow } = require("./issue_window");
+const { renderFindingVisual, FINDING_VISUAL_CSS } = require("./finding_visuals");
 
 function ensureDir(p) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -44,6 +46,9 @@ function deepMerge(base, override) {
 // GENERIC editorial fallbacks (safety net). The per-issue editorial copy lives in
 // netlify/content/default-current.json and is layered on top via deepMerge.
 const BUILT_IN_DEFAULTS = {
+  // Masthead/footer labels. cycle_note defaults to the research window ("30-day research
+  // cycle", or e.g. "61-day research cycle · Oct 17 – Dec 16" under a per-issue window).
+  masthead: { tag: "Monthly", cycle_note: "", series: "Monthly Research Roundup" },
   note: "The next cycle should keep each active workstream tied to a concrete user behavior: what people understand, trust, find, choose, or feel ready to do next.",
   comparison_defaults: {
     statement_template:
@@ -110,6 +115,8 @@ function daysAgo(dateStr, days) {
 }
 
 function summarizeCounts(publishRoot) {
+  // weeks_in_window/window follow a per-issue window (netlify/content/issue_window.json) when
+  // one is active; week_count_30d keeps its name for compatibility.
   const weeks = readJson(path.join(publishRoot, "data", "weeks.json"), []);
   const conceptEvidence = readJson(
     path.join(publishRoot, "data", "concept-evidence-default-30d.json"),
@@ -120,10 +127,16 @@ function summarizeCounts(publishRoot) {
     .filter(Boolean)
     .sort();
   const latestWeekDate = weekDates.length ? weekDates[weekDates.length - 1] : null;
+  const issueWindow = loadIssueWindow(latestWeekDate);
   const cutoff = latestWeekDate ? daysAgo(latestWeekDate, 29) : null;
-  const weeks30d = cutoff ? weeks.filter((w) => w.week_date && w.week_date >= cutoff) : weeks;
+  const weeks30d = issueWindow
+    ? weeks.filter((w) => inWindow(w.week_date, issueWindow))
+    : cutoff
+      ? weeks.filter((w) => w.week_date && w.week_date >= cutoff)
+      : weeks;
   return {
     latest_week_date: latestWeekDate,
+    issue_window: issueWindow,
     week_count_30d: new Set(weeks30d.map((w) => w.week_date)).size,
     concept_evidence_count: Array.isArray(conceptEvidence)
       ? conceptEvidence.length
@@ -190,20 +203,50 @@ function formatIssueDate(dateStr) {
   }
 }
 
-function issueNumberForMonth(dateStr) {
+// Issues are numbered in order of publication: one more than the number of frozen issues
+// (issues/YYYY-MM/) before this month, so a skipped month (2026-11) doesn't skip a number.
+// Without the archive (e.g. a bare publish/ dir) it falls back to months since April 2026,
+// the first issue.
+function issueNumberForMonth(dateStr, issuesDir = path.join(__dirname, "..", "issues")) {
   if (!dateStr) return "01";
   const match = String(dateStr).match(/^(\d{4})-(\d{2})/);
   if (!match) return "01";
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  // April 2026 was the first frozen/public issue. Keep future monthly issues monotonic from there.
-  const issue = Math.max(1, (year - 2026) * 12 + (month - 4) + 1);
+  const month = `${match[1]}-${match[2]}`;
+  let frozen = [];
+  try {
+    frozen = fs.readdirSync(issuesDir).filter((d) => /^\d{4}-\d{2}$/.test(d));
+  } catch {
+    frozen = [];
+  }
+  const issue = frozen.length
+    ? frozen.filter((d) => d < month).length + 1
+    : Math.max(1, (Number(match[1]) - 2026) * 12 + (Number(match[2]) - 4) + 1);
   return String(issue).padStart(2, "0");
 }
 
-const issueDate = formatIssueDate(counts.latest_week_date || generatedAt.slice(0, 10));
-const issueNumber = issueNumberForMonth(counts.latest_week_date || generatedAt.slice(0, 10));
+// A per-issue window names its month; otherwise the issue is the latest week's month.
+const issueMonthDate = counts.issue_window
+  ? `${counts.issue_window.issue_month}-01`
+  : counts.latest_week_date || generatedAt.slice(0, 10);
+const issueDate = formatIssueDate(issueMonthDate);
+const issueNumber = issueNumberForMonth(issueMonthDate);
 const issueLabel = `Issue ${issueNumber}`;
+
+// Masthead/footer labels: content.masthead overrides, else the defaults with a cycle note that
+// names the research window.
+function mastheadLabels() {
+  const m = content.masthead || BUILT_IN_DEFAULTS.masthead;
+  const win = counts.issue_window;
+  const pick = (v, fallback) => (typeof v === "string" && v.trim() ? v.trim() : fallback);
+  return {
+    tag: pick(m.tag, "Monthly"),
+    cycle_note: pick(
+      m.cycle_note,
+      win ? `${win.days}-day research cycle · ${win.range_label}` : "30-day research cycle"
+    ),
+    series: pick(m.series, "Monthly Research Roundup"),
+  };
+}
 
 function asArray(payload) {
   if (Array.isArray(payload)) return payload;
@@ -869,6 +912,7 @@ function findingFromGroup(group) {
     // Optional short qualifier (e.g. "baseline") so a quote carried forward from
     // an earlier test round isn't misread as feedback on the round just described.
     respondent_quote_context: content.topics[topicKey(title)]?.respondent_quote_context || "",
+    visual: content.topics[topicKey(title)]?.visual || null,
     // Optional structured metrics, rendered as a scannable stat-chip grid above
     // the EVIDENCE prose so the numbers read at a glance instead of being buried
     // in a paragraph. Each: {label, value, compare?, compare_label?, good?
@@ -910,8 +954,11 @@ function buildNarrativeFindings(groups, statusInfo) {
   const preferredOrder = content.selection.findings_preferred_order;
   // Default cap is 3 (the historical norm); a curator can list a 4th preferred
   // title when a cycle genuinely has that many well-evidenced findings, capped
-  // at 4 so this doesn't grow unbounded from an accidental long list.
-  const maxFindings = Math.min(4, Math.max(3, preferredOrder.length));
+  // at 4 so this doesn't grow unbounded from an accidental long list. A longer
+  // issue (e.g. a multi-month window) can raise the ceiling to 6 with
+  // selection.max_findings.
+  const ceiling = Math.min(6, Math.max(4, Number(content.selection.max_findings) || 4));
+  const maxFindings = Math.min(ceiling, Math.max(3, preferredOrder.length));
   const candidates = eligibleGroups(groups);
   const picked = [];
   for (const title of preferredOrder) {
@@ -996,6 +1043,12 @@ function buildUnresolvedQuestions(groups, statusInfo) {
 // independently re-rank the full eligible pool, which can pad the section
 // with a topic the reader never saw a Finding/Comparison/Unresolved item for
 // (an orphaned action with no upstream context).
+// Five actions is the norm; a longer issue can raise it (to at most 8) with
+// selection.max_actions so every surfaced topic keeps its next move.
+function maxActions() {
+  return Math.min(8, Math.max(5, Number(content.selection.max_actions) || 5));
+}
+
 function buildRecommendedActions(groups, statusInfo, sourceActions, topicTitles = []) {
   const orderedTitles = [...new Set(topicTitles.map((t) => canonicalTopicTitle(t)))];
   const candidates = eligibleGroups(groups);
@@ -1006,7 +1059,7 @@ function buildRecommendedActions(groups, statusInfo, sourceActions, topicTitles 
   }
   return uniqueActions(actions)
     .filter((item) => !isNewsletterSelfTestAction(item) && !isInternalOperationalAction(item))
-    .slice(0, 5);
+    .slice(0, maxActions());
 }
 
 function buildExecutiveSummaryFromBrief(findings, comparisons, unresolved) {
@@ -1077,10 +1130,16 @@ function buildStage2Brief() {
 
   const note = content.note;
 
+  const win = counts.issue_window;
   return {
-    title: "Everpure monthly research roundup (30d)",
+    title:
+      (typeof content.title === "string" && content.title.trim()) ||
+      (win
+        ? `Everpure research roundup (${win.label})`
+        : "Everpure monthly research roundup (30d)"),
     generated_at: generatedAt,
-    window: "30d",
+    window: win ? win.label : "30d",
+    ...(win ? { window_range: { since: win.since, until: win.until } } : {}),
     audience: "exec",
     tone: "strategic",
     issue: { number: issueNumber, label: issueLabel, date: issueDate },
@@ -1092,6 +1151,7 @@ function buildStage2Brief() {
     executive_summary: executiveSummary,
     roundup_video:
       content.roundup_video && content.roundup_video.src ? content.roundup_video : null,
+    year_in_review: yearInReview(content.year_in_review),
     surfaced_findings: surfacedFindings.length
       ? surfacedFindings
       : [
@@ -1152,6 +1212,114 @@ function metricsMarkdown(metrics) {
   return [...lines, ""];
 }
 
+// Optional closing band for a year-end issue (content.year_in_review): stat tiles, a few
+// "awards" (each a true, sourced fact from the year's issues), and a quote of the year.
+// Returns null unless it has at least one stat, award, or quote.
+const FEEDBACK_HTML =
+  '<p class="feedback-note">Have feedback on how to improve the newsletter? Share it in <a href="https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ">#research-and-discovery</a>.</p>';
+const FEEDBACK_MD =
+  "Feedback: Have feedback on how to improve the newsletter? Share it in [#research-and-discovery](https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ).";
+
+function yearInReview(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const str = (v) => (typeof v === "string" ? v.trim() : "");
+  const stats = (Array.isArray(raw.stats) ? raw.stats : [])
+    .map((x) => ({ value: str(x && x.value), label: str(x && x.label) }))
+    .filter((x) => x.value && x.label);
+  const awards = (Array.isArray(raw.awards) ? raw.awards : [])
+    .map((x) => ({
+      title: str(x && x.title),
+      value: str(x && x.value),
+      detail: str(x && x.detail),
+    }))
+    .filter((x) => x.title && (x.value || x.detail));
+  const quote =
+    raw.quote && str(raw.quote.text)
+      ? { text: str(raw.quote.text), context: str(raw.quote.context) }
+      : null;
+  if (!stats.length && !awards.length && !quote) return null;
+  return {
+    title: str(raw.title) || "The year in research",
+    intro: str(raw.intro),
+    stats,
+    awards,
+    quote,
+    outro: str(raw.outro),
+  };
+}
+
+function renderYearInReviewMarkdown(y) {
+  if (!y) return [];
+  const out = [`## ${y.title}`, ""];
+  if (y.intro) out.push(y.intro, "");
+  for (const s of y.stats) out.push(`- **${s.value}** ${s.label}`);
+  if (y.stats.length) out.push("");
+  for (const a of y.awards) {
+    out.push(`- **${a.title}:** ${[a.value, a.detail].filter(Boolean).join(" — ")}`);
+  }
+  if (y.awards.length) out.push("");
+  if (y.quote) {
+    out.push(`> “${y.quote.text}”`);
+    if (y.quote.context) out.push(`> — ${y.quote.context}`);
+    out.push("");
+  }
+  if (y.outro) out.push(y.outro, "");
+  return out;
+}
+
+function renderYearInReviewHtml(y) {
+  if (!y) return "";
+  const parts = ['<section id="year-in-review" class="section section-dark year-review">'];
+  parts.push('<div class="wrapper">');
+  parts.push(sectionLabel(y.title));
+  if (y.intro) parts.push(`<p class="yir-intro">${escapeHtml(y.intro)}</p>`);
+  if (y.stats.length) {
+    parts.push('<div class="yir-stats">');
+    for (const s of y.stats) {
+      parts.push(
+        `<div class="yir-stat"><span class="stat-value">${escapeHtml(s.value)}</span><span class="yir-stat-label">${escapeHtml(s.label)}</span></div>`
+      );
+    }
+    parts.push("</div>");
+  }
+  if (y.awards.length) {
+    parts.push('<div class="yir-awards">');
+    for (const a of y.awards) {
+      parts.push(
+        `<div class="yir-award"><div class="yir-award-title">${escapeHtml(a.title)}</div>${a.value ? `<div class="yir-award-value">${escapeHtml(a.value)}</div>` : ""}${a.detail ? `<p class="yir-award-detail">${escapeHtml(a.detail)}</p>` : ""}</div>`
+      );
+    }
+    parts.push("</div>");
+  }
+  if (y.quote) {
+    parts.push(
+      `<blockquote class="yir-quote"><p>“${escapeHtml(y.quote.text)}”</p>${y.quote.context ? `<cite>${escapeHtml(y.quote.context)}</cite>` : ""}</blockquote>`
+    );
+  }
+  if (y.outro) parts.push(`<p class="yir-outro">${escapeHtml(y.outro)}</p>`);
+  // The band closes the issue, so the feedback line moves to its end.
+  parts.push(FEEDBACK_HTML.replace('class="feedback-note"', 'class="feedback-note yir-feedback"'));
+  parts.push("</div></section>");
+  return parts.join("");
+}
+
+// The executive summary may be split into paragraphs with blank lines; the first of several
+// renders as a slightly larger lead. A single paragraph renders as before.
+function summaryParagraphs(text) {
+  return String(text || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+function summaryParagraphsHtml(text) {
+  const paras = summaryParagraphs(text);
+  if (paras.length <= 1) return escapeHtml(paras[0] || "");
+  return paras
+    .map((p, i) => `<p class="brief-para${i === 0 ? " brief-lead" : ""}">${escapeHtml(p)}</p>`)
+    .join("");
+}
+
 function renderMarkdown(data) {
   const out = [];
   out.push(`# ${data.title}`);
@@ -1166,7 +1334,7 @@ function renderMarkdown(data) {
     );
     out.push("");
   }
-  out.push(data.executive_summary);
+  out.push(summaryParagraphs(data.executive_summary).join("\n\n"));
   out.push("");
   out.push("## Research Findings");
   out.push("");
@@ -1243,9 +1411,8 @@ function renderMarkdown(data) {
   out.push("");
   out.push(data.note);
   out.push("");
-  out.push(
-    "Feedback: Have feedback on how to improve the newsletter? Share it in [#research-and-discovery](https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ)."
-  );
+  out.push(...renderYearInReviewMarkdown(data.year_in_review));
+  out.push(FEEDBACK_MD);
   out.push("");
   return out.join("\n");
 }
@@ -1328,6 +1495,7 @@ function renderFinding(item, idx, isLast) {
     </div>
     <p class="finding-copy${quote ? " finding-copy--quoted" : ""}">${escapeHtml(item.finding_statement)}${quote ? "" : ` ${sourceInline}`}</p>
     ${quote ? `<p class="finding-quote"><span class="finding-quote-label">Respondent quote${item.respondent_quote_context ? ` (${escapeHtml(item.respondent_quote_context)})` : ""}:</span> &ldquo;${escapeHtml(quote)}&rdquo; ${sourceInline}</p>` : ""}
+    ${renderFindingVisual(item.visual)}
     <div class="finding-columns">
       <div class="finding-col evidence-col">
         <div class="mini-head"><span>EVIDENCE</span><div class="mini-line"></div></div>
@@ -1449,10 +1617,31 @@ ${HERO_MESH_CSS}
 .brief-index { font-size:var(--text-label); font-weight:700; color:var(--primary-fg); opacity:0.4; letter-spacing:.16em; text-transform:uppercase; }
 .brief-title { margin-top:6px; font-size:var(--text-base); font-weight:500; color:var(--primary-fg); opacity:0.55; }
 .brief-copy { padding:56px 0 56px 40px; font-size:var(--text-h4); line-height:1.85; color:var(--primary-fg); }
+.brief-para { margin:0 0 18px; line-height:1.7; }
+.brief-para:last-child { margin-bottom:0; }
+.brief-lead { font-size:1.3em; line-height:1.45; font-weight:500; margin-bottom:22px; }
 .section { padding:68px 0 72px; }
 .section-dark { background: var(--sidebar); color: var(--sidebar-fg); border-top:2px solid var(--orange-100); }
 .section-mint { background: var(--mint-400); border-top:2px solid var(--orange-100); border-bottom:2px solid var(--orange-100); }
 .section-label { display:flex; align-items:baseline; }
+${FINDING_VISUAL_CSS}
+.year-review .section-title { color: var(--sidebar-fg); }
+.yir-intro { margin:20px 0 0; max-width:760px; font-size:var(--text-h4); line-height:1.75; color: rgba(255,245,227,0.82); }
+.yir-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:0; margin-top:40px; border-top:1px solid rgba(255,245,227,0.14); border-left:1px solid rgba(255,245,227,0.14); }
+.yir-stat { display:flex; flex-direction:column; gap:8px; padding:24px 22px; border-right:1px solid rgba(255,245,227,0.14); border-bottom:1px solid rgba(255,245,227,0.14); }
+.yir-stat .stat-value { font-size:36px; }
+.yir-stat-label { font-size:var(--text-label); color: rgba(255,245,227,0.6); line-height:1.45; }
+.yir-awards { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; margin-top:44px; }
+.yir-award { padding:24px 24px 22px; border:1px solid rgba(255,245,227,0.14); border-radius:8px; background: rgba(255,245,227,0.03); }
+.yir-award-title { font-size:var(--text-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--orange-100); }
+.yir-award-value { margin-top:10px; font-size:22px; font-weight:700; line-height:1.3; color: var(--sidebar-fg); }
+.yir-award-detail { margin:10px 0 0; font-size:var(--text-base); line-height:1.65; color: rgba(255,245,227,0.72); }
+.yir-quote { margin:44px 0 0; padding:0 0 0 24px; border-left:3px solid var(--primary); }
+.yir-quote p { margin:0; font-size:var(--text-h4); line-height:1.7; color: var(--sidebar-fg); }
+.yir-outro { margin:40px 0 0; font-size:var(--text-h4); line-height:1.7; color: var(--sidebar-fg); }
+.yir-feedback { margin-top:28px; color: rgba(255,245,227,0.6); }
+.yir-feedback a { color: var(--orange-100); }
+.yir-quote cite { display:block; margin-top:10px; font-style:normal; font-size:var(--text-label); color: rgba(255,245,227,0.55); }
 .section-title { font-size:var(--text-h2); font-weight:500; line-height:1.5; }
 .findings { display:flex; flex-direction:column; gap:0; margin-top:40px; }
 .dispatch-finding { padding-bottom:52px; margin-bottom:52px; border-bottom:2px solid var(--orange-100); }
@@ -1548,9 +1737,12 @@ ${HERO_MESH_CSS}
   .question + .question { padding-left:0; border-left:none; padding-top:0; }
   .questions--two-up .question:nth-child(even) { padding-left:0; border-left:none; }
   .questions--two-up .question:nth-child(n+3) { border-top:none; }
+  .yir-awards { grid-template-columns:1fr; }
 }
 @media (max-width: 480px) {
   .stat-chips { grid-template-columns:1fr; }
+  .yir-stats { grid-template-columns:1fr 1fr; }
+  .yir-stat .stat-value { font-size:30px; }
 }
 
     /* Issue 02 unresolved layout refinement: use a wider 2-up layout, and let the last item span when the count is odd. */
@@ -1584,9 +1776,9 @@ ${HERO_MESH_CSS}
   html.push('<div class="masthead-grid">');
   html.push('<div class="title-pane">');
   html.push(`<div class="ghost">${escapeHtml(data.issue?.number || issueNumber)}</div>`);
-  html.push('<div class="monthly-tag">Monthly</div>');
+  html.push(`<div class="monthly-tag">${escapeHtml(mastheadLabels().tag)}</div>`);
   html.push('<h1 class="h1">Research<br/>Roundup</h1>');
-  html.push('<div class="cycle-note">30-day research cycle</div>');
+  html.push(`<div class="cycle-note">${escapeHtml(mastheadLabels().cycle_note)}</div>`);
   html.push("</div>");
   html.push('<div class="stats-grid">');
   const stats = [
@@ -1607,7 +1799,7 @@ ${HERO_MESH_CSS}
     '<div class="brief-sidebar"><div class="brief-index">00</div><div class="brief-title">The Roundup</div></div>'
   );
   html.push(
-    `<div class="brief-copy">${renderRoundupVideo(data.roundup_video)}${escapeHtml(data.executive_summary)}</div>`
+    `<div class="brief-copy">${renderRoundupVideo(data.roundup_video)}${summaryParagraphsHtml(data.executive_summary)}</div>`
   );
   html.push("</div></section>");
 
@@ -1656,15 +1848,15 @@ ${HERO_MESH_CSS}
   });
   html.push("</div>");
   html.push(`<p class="note">${escapeHtml(data.note)}</p>`);
-  html.push(
-    '<p class="feedback-note">Have feedback on how to improve the newsletter? Share it in <a href="https://purestorage.enterprise.slack.com/archives/C03NSK4PCHJ">#research-and-discovery</a>.</p>'
-  );
+  if (!data.year_in_review) html.push(FEEDBACK_HTML);
   html.push("</div></section>");
+
+  html.push(renderYearInReviewHtml(data.year_in_review));
 
   html.push('<footer class="footer"><div class="wrapper footer-inner">');
   html.push("<span>Everpure User Research Program</span>");
   html.push(
-    `<span>Monthly Research Roundup · ${escapeHtml(data.issue?.label || issueLabel)} · ${escapeHtml(data.issue?.date || issueDate)}</span>`
+    `<span>${escapeHtml(mastheadLabels().series)} · ${escapeHtml(data.issue?.label || issueLabel)} · ${escapeHtml(data.issue?.date || issueDate)}</span>`
   );
   html.push("</div></footer>");
   html.push("</body></html>");

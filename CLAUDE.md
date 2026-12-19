@@ -62,6 +62,11 @@ before:
 - Static newsletter generation runs **after** evidence packs / clean evidence / concept
   evidence — it depends on that substrate.
 
+An issue normally covers the 30 days up to the latest research week; one issue can widen that
+via `netlify/content/issue_window.json` (applies only while the latest week falls inside it — see
+OPERATIONS.md "Custom issue window"). Issue numbers count frozen issues, so a skipped month doesn't
+skip a number.
+
 There are two output layers: **stage-1** (deterministic JSON: evidence packs, concept
 evidence) and **stage-2** (the hand-authored writers `render_stage2_*_current.js` that
 rewrite the static `newsletter/*` artifacts). Stage-2 writers are tightly scoped — the

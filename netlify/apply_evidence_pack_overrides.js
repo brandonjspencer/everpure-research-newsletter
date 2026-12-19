@@ -27,6 +27,8 @@ function writeJson(p, data) {
 }
 
 function windowMonth(payload) {
+  // A per-issue window names its issue month; otherwise it's the latest week's month.
+  if (payload && payload.window && payload.window.issue_month) return payload.window.issue_month;
   const latest =
     (payload && (payload.latest_week_date || (payload.window && payload.window.end))) || "";
   return String(latest).slice(0, 7);
