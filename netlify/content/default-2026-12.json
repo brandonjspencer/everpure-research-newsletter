@@ -50,7 +50,7 @@
           "note": "Least preferred name, round 4"
         }
       ],
-      "proof_point": "Labels set the expectation: under “AI Data Readiness” 70% mentioned AI, while under “Unify Your Data” 41–43% expected their data in one place. With grey titles, 27% called the menu confusing; its card still said “Get data AI-ready.”",
+      "proof_point": "Each name sets an expectation: “AI Data Readiness” made 70% think of AI, while “Unify Your Data” made 41–43% expect their data in one place.",
       "respondent_quote": "A new user might not understand the word 'unify' but everyone should understand 'manage'.",
       "respondent_quote_context": "on which menu name they'd choose, round 4",
       "next_step": "Ship “Platform & Products” with the larger orange link titles, drop “AI Data Readiness” as a menu name, and don't bring back “Our Platform” as a standalone menu. Then choose between “Data Management” and “Unify Your Data” on positioning.",
@@ -105,7 +105,7 @@
           "note": "Every version, rounds 5 and 6"
         }
       ],
-      "proof_point": "In round 6, the remanufactured jump isn't all wording: bare names on a white panel reached 44%. Descriptions lift Data Intelligence more cleanly (31% vs. 22–26%). And the longer menu feels heavier: 53–64% picked a negative word, up from 38% the round before.",
+      "proof_point": "Not every gain is the wording: names alone on a white panel found remanufactured storage almost as often (44%). And the longer menu feels heavier, with more than half picking a negative word.",
       "next_step": "Ship the layout that keeps the fleet tools under Infrastructure, with product marketing's descriptions, and test the white panel. Rename or move the Monitoring and Fleet Management link so it says what it helps you do, give AI Data Management and AI Infrastructure descriptions that tell them apart, and fix the “Data Steam” typo the test caught.",
       "recommended_action": "Ship the Products menu layout that keeps the fleet tools under Infrastructure, with product marketing's descriptions, and rename or move the Monitoring link.",
       "confidence_override": "medium",
@@ -157,7 +157,7 @@
           "note": "Desktop / phone, vs. 25% for the original"
         }
       ],
-      "proof_point": "Round 3's early read held the gain: 52% called the proposed design a newsletter, against 38% for the email team's own version (about 60 and 52 people), though the team says the gaps may be chance. The demo-first lead may feed the pitch read: 63–77% clicked Watch the Demo first.",
+      "proof_point": "An early read of round 3 held the gain (52% vs. 38% for the email team's version, possibly chance). The demo-first lead may feed the pitch read: most people clicked Watch the Demo first.",
       "respondent_quote": "The “about 4 minutes” and the numbered list at the top stood out first, I like knowing what’s in it before I scroll.",
       "respondent_quote_context": "asked what stood out in the redesign, round 2 on a phone",
       "next_step": "Keep the Fleet Notes name and contents list. Cut each send to the lead story plus two items, add one plain line saying what the email is and who it is for, and soften the demo-first lead so it reads less like a pitch.",
@@ -214,7 +214,7 @@
           "note": "On every landing page version"
         }
       ],
-      "proof_point": "A visible form raises its own questions: on the checklist page, 16% asked whether sales would contact them and 16% how soon they'd get access, against 5% and 0% on the live page. And 41–52% on every version would rather watch a demo first.",
+      "proof_point": "A visible form raises new questions: on the checklist page, 16% asked whether sales would contact them. And nearly half on every version would rather watch a demo first.",
       "respondent_quote": "I do not want to give my info to anyone until I can at least do a dry run.",
       "respondent_quote_context": "on the live Test Drive page",
       "next_step": "Move the form into the hero with a checklist of what you'll do in the lab, and confirm at the full sample before shipping. Add a line by the form saying what happens next and whether sales will reach out, drop “Try It Free” and the hero video, and test “See It in Action” leading to the checklist page with a short preview below the hero.",
@@ -266,7 +266,7 @@
           "note": "vs. 40% for the Hexagon, a favorite"
         }
       ],
-      "proof_point": "The favorites (Hexagon 39%, Photo Card 33%) weren't what raised interest most; the plain current design was. People who doubted a quote were two to three times as likely to ask for specifics or call it salesy.",
+      "proof_point": "Liked isn't the same as persuasive: the plain current design raised interest most, not the favorites. Doubters were two to three times as likely to ask for specifics or call the quote salesy.",
       "respondent_quote": "The wording of the quote comes across as fake and not from a real person.",
       "respondent_quote_context": "on why a quote felt less believable",
       "next_step": "Interest isn't trust: the plain current design raised interest most, but the Photo Card was the most believable. Move to the Photo Card with the quote first and the person's full name, title, and company, and retire the Bold Quote. Use real customer photos in the final build, since a few people said the test's generated photos looked staged, and test specific, results-based wording.",
@@ -314,7 +314,7 @@
           "note": "18% would check the page, 5% RSS"
         }
       ],
-      "proof_point": "It's dense for some: 32% picked a negative word, 39% of the 56 technical buyers against 23% of the 44 business buyers. This was one design, shown as a still image, with no comparison version.",
+      "proof_point": "It's dense for technical buyers (39% picked a negative word, against 23% of business buyers). One design, shown as a still image, with nothing to compare it to.",
       "next_step": "Build the release-log format with its filters, version picker, and email signup. Add a short summary at the top and one line on each entry's impact, skip RSS and search as the main way in, then test the live page for a before and after.",
       "recommended_action": "Move the Platform Updates page to the release-log format, with a short summary up top and an impact line per entry, then compare the live page before and after.",
       "confidence_override": "medium",
@@ -369,7 +369,7 @@
           "note": "vs. 19% in the first test"
         }
       ],
-      "comparison_criteria": "Judge the page on two things: whether people pick one clear next step, and whether they believe the comparison. The first looks answered; the second needs a page people can read.",
+      "comparison_criteria": "Two tests: do people pick one clear next step, and do they believe the comparison? The first looks answered; the second needs readable tables.",
       "next_step": "Ship the single main button, and re-run the comparison with a sharp, desktop-only image of the tables before judging whether it feels like an ad.",
       "recommended_action": "Ship the NetApp page's single main button, and re-test its credibility with a readable image of the tables.",
       "confidence_override": "medium",
@@ -402,7 +402,7 @@
           "note": "vs. 19% in August"
         }
       ],
-      "comparison_criteria": "Judge the structure on whether people can find answers to their own problems, measured with the same audience both times.",
+      "comparison_criteria": "Judge the layout on whether people find answers to their own problems, with the same audience both times.",
       "next_step": "Test the previous structure with the same expert audience now, bring back a row organized around customer problems above the show rows, and rewrite titles to teach first and sell second.",
       "recommended_action": "Test the YouTube channel's previous structure with the same expert audience, and bring back a row organized around customer problems.",
       "confidence_override": "low",
