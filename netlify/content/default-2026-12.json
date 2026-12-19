@@ -59,6 +59,26 @@
       "unresolved": {
         "scope": "The data menu's name",
         "question": "Which name should the data menu carry? Round 4's readout frames it as a positioning call: “Unify Your Data” for the differentiation story, or “Data Management” if plain understanding matters most. “Data Management” was preferred in both rounds (51% and 48%, with “Unify Your Data” at 31%), and a name changes how people describe Everpure more than what they can find."
+      },
+      "visual": {
+        "kind": "nav-menu",
+        "tabs": ["Platform & Products", "AI Data Readiness"],
+        "target": "Storage as a service",
+        "schematic_alt": "A site menu with “Platform & Products” as the first tab, opened onto links with orange titles",
+        "chart_title": "Found storage as a service",
+        "bars": [
+          {
+            "label": "“Platform & Products” menu (round 3)",
+            "value": 70,
+            "focus": true
+          },
+          {
+            "label": "Separate Products tab (round 2)",
+            "range": [38, 46]
+          }
+        ],
+        "alt": "Found storage as a service: 70% with the Platform & Products menu in round 3, 38–46% with a separate Products tab in round 2",
+        "caption": "Helio menu tests, rounds 2 and 3, about 50 people per version, September–October 2026. Source: ZURB October brief, slides 42–46."
       }
     },
     "products_menu": {
@@ -88,7 +108,30 @@
       "proof_point": "In round 6, the remanufactured jump isn't all wording: bare names on a white panel reached 44%. Descriptions lift Data Intelligence more cleanly (31% vs. 22–26%). And the longer menu feels heavier: 53–64% picked a negative word, up from 38% the round before.",
       "next_step": "Ship the layout that keeps the fleet tools under Infrastructure, with product marketing's descriptions, and test the white panel. Rename or move the Monitoring and Fleet Management link so it says what it helps you do, give AI Data Management and AI Infrastructure descriptions that tell them apart, and fix the “Data Steam” typo the test caught.",
       "recommended_action": "Ship the Products menu layout that keeps the fleet tools under Infrastructure, with product marketing's descriptions, and rename or move the Monitoring link.",
-      "confidence_override": "medium"
+      "confidence_override": "medium",
+      "visual": {
+        "kind": "mega-menu",
+        "columns": ["Infrastructure", "Data management"],
+        "schematic_alt": "A two-column Products menu in which every link carries a short description line",
+        "chart_title": "Preferred menu version",
+        "bars": [
+          {
+            "label": "Short descriptions",
+            "value": 46,
+            "focus": true
+          },
+          {
+            "label": "Names on a white panel",
+            "value": 36
+          },
+          {
+            "label": "Names only",
+            "value": 18
+          }
+        ],
+        "alt": "Preferred menu version: 46% short descriptions, 36% names on a white panel, 18% names only",
+        "caption": "Products menu, round 6, about 50 people per version, November 2026. Source: ZURB November brief, slide 53."
+      }
     },
     "imm_team_newsletter": {
       "finding_statement": "Everpure's monthly customer email, from the Integrated Marketing (IMM) team, now reads as what it is. With a clear name (“Fleet Notes”) and a numbered contents list, 55% on desktop and 51% on phones called it a newsletter, against 25% for the original. The Q&A-invite misread fell from 34% to 5–7%. The new risk is a sales feel: 22–32% now read it as a pitch, up from 15%. The panel isn't confirmed to overlap with Everpure's customers, so read this as a behavioral pattern, not a customer verdict.",
@@ -119,7 +162,33 @@
       "respondent_quote_context": "asked what stood out in the redesign, round 2 on a phone",
       "next_step": "Keep the Fleet Notes name and contents list. Cut each send to the lead story plus two items, add one plain line saying what the email is and who it is for, and soften the demo-first lead so it reads less like a pitch.",
       "recommended_action": "Keep Fleet Notes' name and contents list, and cut each send to a lead story plus two items with a softer, less sales-led opening.",
-      "confidence_override": "medium"
+      "confidence_override": "medium",
+      "visual": {
+        "kind": "email",
+        "name": "Fleet Notes",
+        "note": "About 4 minutes",
+        "items": 4,
+        "schematic_alt": "The Fleet Notes email: a named masthead, a reading-time note, and a numbered contents list",
+        "chart_title": "Read it as a newsletter",
+        "bars": [
+          {
+            "label": "Fleet Notes, desktop",
+            "value": 55,
+            "focus": true
+          },
+          {
+            "label": "Fleet Notes, phone",
+            "value": 51,
+            "focus": true
+          },
+          {
+            "label": "Original email",
+            "value": 25
+          }
+        ],
+        "alt": "Read it as a newsletter: 55% for Fleet Notes on desktop, 51% on phones, 25% for the original email",
+        "caption": "Monthly customer email, round 2, 100 people per version on a panel not confirmed to be customers, November 2026. Source: ZURB December brief, slide 15."
+      }
     },
     "test_drive": {
       "finding_statement": "Every label makes a promise, and people hold you to it. On the FlashArray page, “See It in Action” drew the most first clicks (40%), but 52% expected a recorded video, and “Try It Free” had 53% expecting a trial to install. On the Test Drive landing page, where people sign up for a hands-on lab, a checklist beside the form made the offer clear in interim results (109 of 150 responses): 81% understood it and 74% would likely sign up, against 56% and 54% on the live page.",
@@ -150,7 +219,28 @@
       "respondent_quote_context": "on the live Test Drive page",
       "next_step": "Move the form into the hero with a checklist of what you'll do in the lab, and confirm at the full sample before shipping. Add a line by the form saying what happens next and whether sales will reach out, drop “Try It Free” and the hero video, and test “See It in Action” leading to the checklist page with a short preview below the hero.",
       "recommended_action": "Once the full sample confirms it, rebuild the Test Drive page around a form with a checklist, drop “Try It Free,” and say plainly whether sales will reach out.",
-      "confidence_override": "medium"
+      "confidence_override": "medium",
+      "visual": {
+        "kind": "buttons",
+        "buttons": ["See It in Action", "Try It Free"],
+        "schematic_alt": "A product page with two candidate button labels, “See It in Action” and “Try It Free”",
+        "callouts": [
+          {
+            "icon": "play",
+            "value": "52%",
+            "label": "expected a recorded video",
+            "from": "See It in Action"
+          },
+          {
+            "icon": "install",
+            "value": "53%",
+            "label": "expected a trial to install",
+            "from": "Try It Free"
+          }
+        ],
+        "alt": "52% expected a recorded video from “See It in Action”; 53% expected a trial to install from “Try It Free”",
+        "caption": "FlashArray button-label test, about 50 technical buyers per label, October 2026. Source: ZURB October brief, slides 70–72."
+      }
     },
     "customer_quotes": {
       "finding_statement": "People trust the words in a customer quote, not the design around it. Across four designs, 70–78% pointed to the quote text as what built their trust, and only 2–8% to the photo, even in designs built around a big one. The Photo Card was the most believable (62%) and best understood (88%), the Bold Quote was picked least (14%), and vague wording read as fake.",
@@ -181,7 +271,25 @@
       "respondent_quote_context": "on why a quote felt less believable",
       "next_step": "Interest isn't trust: the plain current design raised interest most, but the Photo Card was the most believable. Move to the Photo Card with the quote first and the person's full name, title, and company, and retire the Bold Quote. Use real customer photos in the final build, since a few people said the test's generated photos looked staged, and test specific, results-based wording.",
       "recommended_action": "Move customer quotes to the Photo Card with full attribution and real photos, and test specific, results-based wording.",
-      "confidence_override": "medium"
+      "confidence_override": "medium",
+      "visual": {
+        "kind": "quote-card",
+        "schematic_alt": "A customer quote card: the quote text in orange and a small photo beside the name",
+        "chart_title": "Said this built their trust",
+        "bars": [
+          {
+            "label": "The quote's words",
+            "range": [70, 78],
+            "focus": true
+          },
+          {
+            "label": "The photo",
+            "range": [2, 8]
+          }
+        ],
+        "alt": "Said this built their trust: 70–78% the quote's words, 2–8% the photo, across four designs",
+        "caption": "Four customer-quote designs, about 50 people each, October 2026. Ranges span the four designs. Source: ZURB October brief, slide 59."
+      }
     },
     "platform_updates_page": {
       "finding_statement": "A dated list of product changes reads as exactly that: 73% of 100 IT and business buyers called the Platform Updates page a log of product updates and release notes. Filters beat search as the way in (34% clicked the product filter first, 4% the search box), and 75% said the page helps them judge how fast Everpure is improving.",
@@ -209,7 +317,34 @@
       "proof_point": "It's dense for some: 32% picked a negative word, 39% of the 56 technical buyers against 23% of the 44 business buyers. This was one design, shown as a still image, with no comparison version.",
       "next_step": "Build the release-log format with its filters, version picker, and email signup. Add a short summary at the top and one line on each entry's impact, skip RSS and search as the main way in, then test the live page for a before and after.",
       "recommended_action": "Move the Platform Updates page to the release-log format, with a short summary up top and an impact line per entry, then compare the live page before and after.",
-      "confidence_override": "medium"
+      "confidence_override": "medium",
+      "visual": {
+        "kind": "release-log",
+        "filters": ["Product", "Type", "Version"],
+        "schematic_alt": "A release log with a filter rail, a small search box, and dated entries",
+        "chart_title": "First click to find a FlashBlade change",
+        "bars": [
+          {
+            "label": "Product filter",
+            "value": 34,
+            "focus": true
+          },
+          {
+            "label": "Main navigation",
+            "value": 13
+          },
+          {
+            "label": "Version picker",
+            "value": 13
+          },
+          {
+            "label": "Search box",
+            "value": 4
+          }
+        ],
+        "alt": "First click to find a FlashBlade change: 34% the product filter, 13% main navigation, 13% the version picker, 4% the search box",
+        "caption": "Platform Updates page, one design shown as a still image to 100 IT and business buyers, December 2026. Source: ZURB December brief, slide 35."
+      }
     },
     "netapp_comparison_page": {
       "comparison_statement": "Round 2 of the “Everpure vs. NetApp” page leads with one main button and shows NetApp's side in two tables. The button worked: 52% chose “See the Full Comparison” as their next step, while the first test's top choice drew 29%. Whether the page still feels one-sided can't be read yet, because the tables were a blurry screenshot.",
