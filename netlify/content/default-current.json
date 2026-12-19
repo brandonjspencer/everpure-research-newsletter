@@ -441,32 +441,32 @@
       {
         "title": "Most improved",
         "value": "26% → 83%",
-        "detail": "Sentiment on the Enterprise Data Cloud (EDC) Blueprint page across four rounds, even as Intent fell (Issue 06)."
+        "detail": "Sentiment on the Enterprise Data Cloud (EDC) Blueprint page over four rounds (Issue 06)."
       },
       {
-        "title": "Biggest crowd",
-        "value": "2,179",
-        "detail": "Peak concurrent views of the Accelerate live stream on day one. Testing shaped the page; how much of the crowd it earned is still an open question (Issue 04)."
+        "title": "Plot twist of the year",
+        "value": "69% → 42%",
+        "detail": "In that same round, intent on the EDC page fell to its lowest, once it offered six competing next steps instead of one (Issue 06)."
+      },
+      {
+        "title": "One-button wonder",
+        "value": "52%",
+        "detail": "Picked the same next step once the NetApp comparison page led with one main button, against 29% for the most popular choice before (this issue)."
+      },
+      {
+        "title": "Plainest win",
+        "value": "12% → 31%",
+        "detail": "Share who understood the Contextual Intelligence page very well, nearly tripled once jargon gave way to outcome language (Issue 05)."
       },
       {
         "title": "Best first impression",
         "value": "83–90%",
-        "detail": "Said the home page matched the video ad they'd just watched, across all three versions: the year's only High-confidence comparison (Issue 07)."
+        "detail": "Said the home page matched the video ad they'd just watched, on all three versions: the year's only High-confidence comparison (Issue 07)."
       },
       {
-        "title": "Longest-running study",
-        "value": "Round 6",
-        "detail": "The site-menu study reached round 6 in November: rounds 3 and 4 on the Platform menu, then 5 and 6 on the Products menu. The structure looks settled; the data menu's name is still open."
-      },
-      {
-        "title": "Lesson that wouldn't quit",
-        "value": "Plain words",
-        "detail": "In August, plain, functional language was already beating clever framing (Issue 05); by October, people went by plain, familiar words, not our labels (Issue 07). This issue's Products menu says it again."
-      },
-      {
-        "title": "Best catch",
-        "value": "“Data Steam”",
-        "detail": "A typo in the new Products menu, caught by testing before launch (this issue)."
+        "title": "Biggest crowd",
+        "value": "2,179",
+        "detail": "Peak concurrent viewers of the Accelerate live stream on day one. Testing shaped the page; how much of the crowd it earned is still open (Issue 04)."
       }
     ],
     "quote": {
