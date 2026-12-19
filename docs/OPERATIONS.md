@@ -295,7 +295,7 @@ the archive (see "Site motion and the hero mesh").
 
 An optional top-level `executive_summary` replaces the auto-composed "This month's research is
 centered on…" summary. Prefer authoring it: the generic one names topics without saying what was
-learned, and it is composed from substrate that can differ between local and CI renders.
+learned, and it is composed from substrate that can differ between local and CI renders. Separate paragraphs with a blank line (`\n\n` in the JSON) to break up a dense summary: the first of several renders as a slightly larger lead.
 
 Action strings (`recommended_action`) must **not** start with "Topic: " — the renderer already
 prints the topic label, so a prefix doubles it ("**Newsroom:** Newsroom: …"; Issue 06 shipped
