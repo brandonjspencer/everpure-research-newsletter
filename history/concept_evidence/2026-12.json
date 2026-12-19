@@ -1,0 +1,651 @@
+{
+  "generated_at": "2026-12-19T06:42:07.359Z",
+  "window": {
+    "days": 61,
+    "start": "2026-10-17",
+    "end": "2026-12-16",
+    "issue_month": "2026-12",
+    "range_label": "Oct 17 – Dec 16"
+  },
+  "concept_count": 3,
+  "with_evidence_count": 3,
+  "concepts": [
+    {
+      "concept_key": "helio_concept_202",
+      "concept_id": "202",
+      "concept_title": "IMM Team Newsletter, Round 2",
+      "concept_display": "202 - IMM Team Newsletter, Round 2",
+      "weeks_seen": [
+        "2026-12-03"
+      ],
+      "deck_refs": [
+        "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8"
+      ],
+      "source_refs": [
+        {
+          "week_date": "2026-12-03",
+          "record_id": null,
+          "group": "helio_evidence",
+          "text": "The designs were the current monthly email next to \"Fleet Notes,\" a redesign with a numbered contents list and four sections. From left to right: the current email, Fleet Notes on",
+          "deck_file_id": "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8",
+          "helio_compare_id": "cmwduenzf000008l8nszrfly6",
+          "helio_source_url": "https://glare-playground.helio.app/share/compare/cmwduenzf000008l8nszrfly6"
+        },
+        {
+          "group": "external_research_evidence",
+          "week_date": "2026-12-03",
+          "record_id": null,
+          "text": "Sentiment: 739810c2 C744 4c3a A02c 4ce8c8bc15d8 49% (negative) vs F164db31 41ca 4a5d A98f 0be16146ab9d 22% (very negative) (n=100).",
+          "deck_file_id": "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8",
+          "source_url": "https://glare-playground.helio.app/share/compare/cmwduenzf000008l8nszrfly6",
+          "slide_number": 12
+        }
+      ],
+      "matched_evidence": [
+        {
+          "text": "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Sentiment score (Helio, 0 to 100) 49 28 53 33 Simple 47% 40% 42% 33% Joyful 14% 7% 23% 15% Complicated 9% 25% 7% 19% Annoying 9% 6% 3% 12% The proposed design reads more like a newsletter.",
+          "score": 35,
+          "numbers": [
+            "3",
+            "202",
+            "2",
+            "0",
+            "100",
+            "49",
+            "28",
+            "53",
+            "33",
+            "47%",
+            "40%",
+            "42%",
+            "33%",
+            "14%",
+            "7%",
+            "23%",
+            "15%",
+            "9%",
+            "25%",
+            "19%",
+            "6%",
+            "3%",
+            "12%"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Understood it very well or mostly 78% 60% 77% 81% Did not understand it 6% 16% 10% 6% Comprehension score (Helio, 0 to 100) 76 66 74 77 The proposed design feels better.",
+          "score": 35,
+          "numbers": [
+            "3",
+            "202",
+            "2",
+            "78%",
+            "60%",
+            "77%",
+            "81%",
+            "6%",
+            "16%",
+            "10%",
+            "0",
+            "100",
+            "76",
+            "66",
+            "74",
+            "77"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 Desktop readers are more likely to close it.",
+          "score": 35,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "41%",
+            "38%",
+            "9%",
+            "21%",
+            "17%",
+            "22%",
+            "0",
+            "100",
+            "49",
+            "28",
+            "22"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Would close or delete it 12% 25% 14% Did not understand it 6% 16% 6% Comprehension score (Helio, 0 to 100) 76 66 75 Not sure what it is 9% 9% 4% IMM Team Newsletter, Round 2 Decisions Concept 202 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue Reﬁne Design ● The Fleet Notes name and contents list ﬁxed the identity problem, so keep them.",
+          "score": 32,
+          "numbers": [
+            "2",
+            "202",
+            "12%",
+            "25%",
+            "14%",
+            "6%",
+            "16%",
+            "0",
+            "100",
+            "76",
+            "66",
+            "75",
+            "9%",
+            "4%"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Recommendation Concept 202 Source: Data Comparison More people now see a newsletter, and almost nobody sees a Q&A invite.",
+          "score": 31,
+          "numbers": [
+            "2",
+            "202"
+          ]
+        },
+        {
+          "text": "Source: Helio Test Round 2 IMM Team Newsletter IMM Team Newsletter, Round 2 Design Concept 202 Source: Data Comparison The designs were the current monthly email next to \"Fleet Notes,\" a redesign with a numbered contents list and four sections.",
+          "score": 29,
+          "numbers": [
+            "2",
+            "202"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build A sales pitch for a new product 15% 22% 32% 29% A regular newsletter 25% 55% 52% 38% IMM Team Newsletter, Round 3 Decisions Concept 202 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue Reﬁne Design ● Proposed design: move ahead with it and soften the sales feel.",
+          "score": 28,
+          "numbers": [
+            "3",
+            "202",
+            "2",
+            "15%",
+            "22%",
+            "32%",
+            "29%",
+            "25%",
+            "55%",
+            "52%",
+            "38%"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile A regular newsletter about product updates 25% 55% 51% An invitation to a live Q&A session about upgrading 34% 5% 7% A sales pitch for a new product 15% 22% 28% I'm not sure 9% 9% 4% Feeling sure now matches being right.",
+          "score": 28,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "55%",
+            "51%",
+            "34%",
+            "5%",
+            "7%",
+            "15%",
+            "22%",
+            "28%",
+            "9%",
+            "4%"
+          ]
+        }
+      ],
+      "clean_supporting_signals": [
+        "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Sentiment score (Helio, 0 to 100) 49 28 53 33 Simple 47% 40% 42% 33% Joyful 14% 7% 23% 15% Complicated 9% 25% 7% 19% Annoying 9% 6% 3% 12% The proposed design reads more like a newsletter.",
+        "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Understood it very well or mostly 78% 60% 77% 81% Did not understand it 6% 16% 10% 6% Comprehension score (Helio, 0 to 100) 76 66 74 77 The proposed design feels better.",
+        "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 Desktop readers are more likely to close it.",
+        "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Would close or delete it 12% 25% 14% Did not understand it 6% 16% 6% Comprehension score (Helio, 0 to 100) 76 66 75 Not sure what it is 9% 9% 4% IMM Team Newsletter, Round 2 Decisions Concept 202 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue Reﬁne Design ● The Fleet Notes name and contents list ﬁxed the identity problem, so keep them.",
+        "IMM Team Newsletter, Round 2 Recommendation Concept 202 Source: Data Comparison More people now see a newsletter, and almost nobody sees a Q&A invite."
+      ],
+      "clean_key_numbers": [
+        "3",
+        "202",
+        "2",
+        "0",
+        "100",
+        "49"
+      ],
+      "matched_summary": "202 - IMM Team Newsletter, Round 2 is surfacing a meaningful signal around user understanding, confidence, or navigation clarity. The current evidence is more useful for deciding the next iteration than for declaring the work finished.",
+      "matched_next_step": "Reduce the concept to a tighter comparison, define the success criterion up front, and use the next round to produce a clear preferred option.",
+      "matched_confidence": "moderate",
+      "matched_decision_status": "watch",
+      "evidence_strength_score": 35,
+      "evidence_found": true
+    },
+    {
+      "concept_key": "helio_concept_205",
+      "concept_id": "205",
+      "concept_title": "NetApp Comparison",
+      "concept_display": "205 - NetApp Comparison",
+      "weeks_seen": [
+        "2026-11-05",
+        "2026-11-12",
+        "2026-11-19"
+      ],
+      "deck_refs": [
+        "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+      ],
+      "source_refs": [
+        {
+          "week_date": "2026-11-19",
+          "record_id": null,
+          "group": "helio_evidence",
+          "text": "Round 2 shows NetApp's side of the comparison in two tables and leads with one main button, \"See the Full Comparison.\"",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0",
+          "helio_compare_id": "cmwducq13000008jvrm2p5n83",
+          "helio_source_url": "https://glare-playground.helio.app/share/compare/cmwducq13000008jvrm2p5n83"
+        },
+        {
+          "group": "external_research_evidence",
+          "week_date": "2026-11-19",
+          "record_id": null,
+          "text": "Comprehension: C205 NetApp Comparison — Baseline 73% (High) vs C205 NetApp Comparison — Round 2 70% (High).",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0",
+          "source_url": "https://glare-playground.helio.app/share/compare/cmwducq13000008jvrm2p5n83",
+          "slide_number": 88
+        }
+      ],
+      "matched_evidence": [
+        {
+          "text": "NetApp Comparison Signal Concept 205 Source: Data Comparison First test Round 2 Informative 68% 61% Credible 40% 38% Evidence-backed 24% 24% Compelling 18% 22% Confusing 16% 19% Generic 19% 18% One-sided 12% 15% Overhyped 4% 4% NetApp Comparison, Round 2 Decisions Concept 205 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue ● Keep \"See the Full Comparison\" as the one main button, because 52% chose it as their next step.",
+          "score": 23,
+          "numbers": [
+            "205",
+            "2",
+            "68%",
+            "61%",
+            "40%",
+            "38%",
+            "24%",
+            "18%",
+            "22%",
+            "16%",
+            "19%",
+            "12%",
+            "15%",
+            "4%",
+            "52%"
+          ]
+        },
+        {
+          "text": "NetApp Comparison Recommendation Concept 205 Source: Data Comparison People now agree on what to do next.",
+          "score": 23,
+          "numbers": [
+            "205"
+          ]
+        },
+        {
+          "text": "12% said they did not understand (5% in the ﬁrst test), and one wrote \"I have no idea what the diﬀerence is.\" NetApp Comparison Signal Concept 205 Source: Data Comparison Understood very well 27% Understood most of it 37% Understood a little 24% Did not understand 12% Some people still read it as an ad.",
+          "score": 22,
+          "numbers": [
+            "12%",
+            "5%",
+            "205",
+            "27%",
+            "37%",
+            "24%"
+          ]
+        },
+        {
+          "text": "NetApp Comparison Signal Concept 205 Source: Data Comparison Wrote that they could not read or zoom the image 7% Named NetApp in their answer (first test: 20%) 11% Wrote a long answer (first test: 21%) 9% Fewer people can say what is diﬀerent, even though most say they understand.",
+          "score": 22,
+          "numbers": [
+            "205",
+            "7%",
+            "20%",
+            "11%",
+            "21%",
+            "9%"
+          ]
+        },
+        {
+          "text": "NetApp Comparison Signal Concept 205 Source: Data Comparison See the Full Comparison 52% Explore the Everpure Platform 21% Explore Evergreen//One 7% See Everpure Fusion in Action 7% Contact Us 6% None of these 7% People click the hero ﬁrst, and about 1 in 4 go for the top menu.",
+          "score": 22,
+          "numbers": [
+            "205",
+            "52%",
+            "21%",
+            "7%",
+            "6%",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "text": "NetApp Comparison Signal Concept 205 Source: Data Comparison The hero area, with the main button 56% The top menu, Contact Us or Start Here 28% Anywhere else in the page body 13% Footer or empty space 3% People could not read the tables, so the comparison did not come through.",
+          "score": 22,
+          "numbers": [
+            "205",
+            "56%",
+            "28%",
+            "13%",
+            "3%"
+          ]
+        },
+        {
+          "text": "NetApp Comparison Hunch Concept 205 Source: Data Comparison 1.",
+          "score": 22,
+          "numbers": [
+            "205",
+            "1"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 39% Complicated 9% 25% 22% Overwhelming 9% 18% 22% Sentiment score (Helio, 0 to 100) 49 26 20 Desktop readers are more likely to close it.",
+          "score": 18,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "41%",
+            "39%",
+            "9%",
+            "22%",
+            "18%",
+            "0",
+            "100",
+            "49",
+            "26",
+            "20"
+          ]
+        }
+      ],
+      "clean_supporting_signals": [
+        "NetApp Comparison Signal Concept 205 Source: Data Comparison First test Round 2 Informative 68% 61% Credible 40% 38% Evidence-backed 24% 24% Compelling 18% 22% Confusing 16% 19% Generic 19% 18% One-sided 12% 15% Overhyped 4% 4% NetApp Comparison, Round 2 Decisions Concept 205 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue ● Keep \"See the Full Comparison\" as the one main button, because 52% chose it as their next step.",
+        "NetApp Comparison Recommendation Concept 205 Source: Data Comparison People now agree on what to do next.",
+        "12% said they did not understand (5% in the ﬁrst test), and one wrote \"I have no idea what the diﬀerence is.\" NetApp Comparison Signal Concept 205 Source: Data Comparison Understood very well 27% Understood most of it 37% Understood a little 24% Did not understand 12% Some people still read it as an ad.",
+        "NetApp Comparison Signal Concept 205 Source: Data Comparison Wrote that they could not read or zoom the image 7% Named NetApp in their answer (first test: 20%) 11% Wrote a long answer (first test: 21%) 9% Fewer people can say what is diﬀerent, even though most say they understand.",
+        "NetApp Comparison Signal Concept 205 Source: Data Comparison See the Full Comparison 52% Explore the Everpure Platform 21% Explore Evergreen//One 7% See Everpure Fusion in Action 7% Contact Us 6% None of these 7% People click the hero ﬁrst, and about 1 in 4 go for the top menu."
+      ],
+      "clean_key_numbers": [
+        "205",
+        "2",
+        "68%",
+        "61%",
+        "40%",
+        "38%"
+      ],
+      "matched_summary": "205 - NetApp Comparison is active in the current window and now has concept-matched evidence that should be used to tighten the next round of iteration.",
+      "matched_next_step": "Reduce the concept to a tighter comparison, define the success criterion up front, and use the next round to produce a clear preferred option.",
+      "matched_confidence": "moderate",
+      "matched_decision_status": "watch",
+      "evidence_strength_score": 23,
+      "evidence_found": true
+    },
+    {
+      "concept_key": "📊 data comparison",
+      "concept_id": null,
+      "concept_title": "📊 Data Comparison",
+      "concept_display": "📊 Data Comparison",
+      "weeks_seen": [
+        "2026-10-07",
+        "2026-10-15",
+        "2026-10-29",
+        "2026-11-05",
+        "2026-11-12",
+        "2026-11-19",
+        "2026-12-03"
+      ],
+      "deck_refs": [
+        "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8",
+        "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0",
+        "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+      ],
+      "source_refs": [
+        {
+          "week_date": "2026-12-03",
+          "record_id": "everpure_2026_12_03",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1LtYJ_HjW2Si5l_Ukxz3-ucKplL1UW_01NufPFHigfk8"
+        },
+        {
+          "week_date": "2026-11-19",
+          "record_id": "everpure_2026_11_19",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+        },
+        {
+          "week_date": "2026-11-12",
+          "record_id": "everpure_2026_11_12",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+        },
+        {
+          "week_date": "2026-11-12",
+          "record_id": "everpure_2026_11_12",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+        },
+        {
+          "week_date": "2026-11-05",
+          "record_id": "everpure_2026_11_05",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+        },
+        {
+          "week_date": "2026-11-05",
+          "record_id": "everpure_2026_11_05",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1XVT38dD6QgeRx_lTcddOEqhmncLnQcd4rsVv9hDAjg0"
+        },
+        {
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+        },
+        {
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+        },
+        {
+          "week_date": "2026-10-29",
+          "record_id": "everpure_2026_10_29",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+        },
+        {
+          "week_date": "2026-10-15",
+          "record_id": "everpure_2026_10_15",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+        },
+        {
+          "week_date": "2026-10-07",
+          "record_id": "everpure_2026_10_07",
+          "group": "other",
+          "text": "📊 Data Comparison",
+          "deck_file_id": "1pctdDZGch1IiQSy6D5YMs0yho81yuLDeXyQAt2QzDCg"
+        }
+      ],
+      "matched_evidence": [
+        {
+          "text": "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Sentiment score (Helio, 0 to 100) 49 28 53 33 Simple 47% 40% 42% 33% Joyful 14% 7% 23% 15% Complicated 9% 25% 7% 19% Annoying 9% 6% 3% 12% The proposed design reads more like a newsletter.",
+          "score": 21,
+          "numbers": [
+            "3",
+            "202",
+            "2",
+            "0",
+            "100",
+            "49",
+            "28",
+            "53",
+            "33",
+            "47%",
+            "40%",
+            "42%",
+            "33%",
+            "14%",
+            "7%",
+            "23%",
+            "15%",
+            "9%",
+            "25%",
+            "19%",
+            "6%",
+            "3%",
+            "12%"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Understood it very well or mostly 78% 60% 77% 81% Did not understand it 6% 16% 10% 6% Comprehension score (Helio, 0 to 100) 76 66 74 77 The proposed design feels better.",
+          "score": 21,
+          "numbers": [
+            "3",
+            "202",
+            "2",
+            "78%",
+            "60%",
+            "77%",
+            "81%",
+            "6%",
+            "16%",
+            "10%",
+            "0",
+            "100",
+            "76",
+            "66",
+            "74",
+            "77"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 pypdf Desktop readers are more likely to close it.",
+          "score": 21,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "41%",
+            "38%",
+            "9%",
+            "21%",
+            "17%",
+            "22%",
+            "0",
+            "100",
+            "49",
+            "28",
+            "22"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 Desktop readers are more likely to close it.",
+          "score": 21,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "41%",
+            "38%",
+            "9%",
+            "21%",
+            "17%",
+            "22%",
+            "0",
+            "100",
+            "49",
+            "28",
+            "22"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 39% Complicated 9% 25% 22% Overwhelming 9% 18% 22% Sentiment score (Helio, 0 to 100) 49 26 20 Desktop readers are more likely to close it.",
+          "score": 21,
+          "numbers": [
+            "2",
+            "202",
+            "25%",
+            "41%",
+            "39%",
+            "9%",
+            "22%",
+            "18%",
+            "0",
+            "100",
+            "49",
+            "26",
+            "20"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Would close or delete it 12% 25% 14% Did not understand it 6% 16% 6% Comprehension score (Helio, 0 to 100) 76 66 75 Not sure what it is 9% 9% 4% IMM Team Newsletter, Round 2 Decisions Concept 202 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue Reﬁne Design ● The Fleet Notes name and contents list ﬁxed the identity problem, so keep them.",
+          "score": 18,
+          "numbers": [
+            "2",
+            "202",
+            "12%",
+            "25%",
+            "14%",
+            "6%",
+            "16%",
+            "0",
+            "100",
+            "76",
+            "66",
+            "75",
+            "9%",
+            "4%"
+          ]
+        },
+        {
+          "text": "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Would close or delete it 12% 27% 13% Did not understand it 6% 17% 6% Comprehension score (Helio, 0 to 100) 76 66 73 Not sure what it is 9% 9% 5% IMM Team Newsletter, Round 2 Decisions Concept 202 Implement Reﬁne Design Test Iteration Revisit Later Do Not Pursue Reﬁne Design ● The Fleet Notes name and contents list ﬁxed the identity problem, so keep them.",
+          "score": 18,
+          "numbers": [
+            "2",
+            "202",
+            "12%",
+            "27%",
+            "13%",
+            "6%",
+            "17%",
+            "0",
+            "100",
+            "76",
+            "66",
+            "73",
+            "9%",
+            "5%"
+          ]
+        },
+        {
+          "text": "Y ouTube Channel Hunch Concept 198 Source: Data Comparison Y ouTube Channel Design Concept 198 The two channel home pages compared: the original August structure, and the restructured page with So We Built It, The Pure Report, The Data Wire, Demos, and Customer Success.",
+          "score": 18,
+          "numbers": [
+            "198"
+          ]
+        }
+      ],
+      "clean_supporting_signals": [
+        "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Sentiment score (Helio, 0 to 100) 49 28 53 33 Simple 47% 40% 42% 33% Joyful 14% 7% 23% 15% Complicated 9% 25% 7% 19% Annoying 9% 6% 3% 12% The proposed design reads more like a newsletter.",
+        "IMM Team Newsletter, Round 3 Signal Concept 202 Source: Data Comparison First email Round 2 Proposed Team build Understood it very well or mostly 78% 60% 77% 81% Did not understand it 6% 16% 10% 6% Comprehension score (Helio, 0 to 100) 76 66 74 77 The proposed design feels better.",
+        "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 pypdf Desktop readers are more likely to close it.",
+        "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 38% Complicated 9% 25% 21% Overwhelming 9% 17% 22% Sentiment score (Helio, 0 to 100) 49 28 22 Desktop readers are more likely to close it.",
+        "IMM Team Newsletter, Round 2 Signal Concept 202 Source: Data Comparison Baseline Desktop Mobile Picked any negative word 25% 41% 39% Complicated 9% 25% 22% Overwhelming 9% 18% 22% Sentiment score (Helio, 0 to 100) 49 26 20 Desktop readers are more likely to close it."
+      ],
+      "clean_key_numbers": [
+        "3",
+        "202",
+        "2",
+        "0",
+        "100",
+        "49"
+      ],
+      "matched_summary": "📊 Data Comparison is surfacing a meaningful signal around user understanding, confidence, or navigation clarity. The current evidence is more useful for deciding the next iteration than for declaring the work finished.",
+      "matched_next_step": "Reduce the concept to a tighter comparison, define the success criterion up front, and use the next round to produce a clear preferred option.",
+      "matched_confidence": "moderate",
+      "matched_decision_status": "watch",
+      "evidence_strength_score": 21,
+      "evidence_found": true
+    }
+  ]
+}
