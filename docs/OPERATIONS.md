@@ -341,8 +341,10 @@ packs the issue covers, written to the same `evidence_packs_default_30d.json` �
 name and the `marketing_activity_30d` preset stay as they are), the default brief's week count, issue
 month, title (`(61d)`) and masthead cycle note (`61-day research cycle · Oct 17 – Dec 16`), the
 activity log, and `apply_evidence_pack_overrides.js`, which matches the window's `issue_month`. The
-freeze manifest records `window_range`. **The window only applies while the latest research week
-falls inside `[since, until]`**, so the next cycle's build reverts to 30 days on its own; replace or
+freeze manifest records `window_range`. **The window applies from `since` until the next month's research
+arrives**, so a record logged after `until` but before the freeze (2026-12 got one on Dec 17) doesn't
+knock the issue back to 30 days, while January's build reverts on its own. Data selection stays
+bounded by `[since, until]`; replace or
 empty the file for the next widened issue.
 
 Issue numbers count publication order — one more than the frozen `issues/YYYY-MM/` before the month
